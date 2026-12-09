@@ -1,0 +1,54 @@
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "diagnostics.disable": [
+        "lowercase-global",
+        "err-esc"
+    ],
+    "format.enable": true,
+    "hint.enable": true,
+    "runtime.builtin": {
+        "basic": "enable",
+        "bit": "disable",
+        "bit32": "disable",
+        "builtin": "enable",
+        "coroutine": "disable",
+        "debug": "disable",
+        "ffi": "disable",
+        "io": "disable",
+        "jit": "disable",
+        "math": "disable",
+        "os": "disable",
+        "package": "disable",
+        "string": "disable",
+        "table": "disable",
+        "table.clear": "disable",
+        "table.new": "disable",
+        "utf8": "disable"
+    },
+    "runtime.nonstandardSymbol": [
+        "!=",
+        "+=",
+        "-=",
+        "*=",
+        "/=",
+        "%=",
+        "^=",
+        "|=",
+        "&=",
+        "<<=",
+        ">>=",
+        "//"
+    ],
+    "runtime.plugin": ".vscode/lua/plugin.lua",
+    "runtime.version": "LuaJIT",
+    "workspace.checkThirdParty": false,
+    "workspace.ignoreDir": [
+        ".vscode/lua",
+        "build",
+        "vendor"
+    ],
+    "workspace.library": [
+        "./.vscode/lua/types",
+        "./vendor/luacats-pico8/"
+    ]
+}

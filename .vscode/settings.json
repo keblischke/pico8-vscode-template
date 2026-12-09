@@ -1,0 +1,32 @@
+{
+    "cSpell.words": [
+        "btn",
+        "circfill",
+        "cls",
+        "fabiospampinato",
+        "luacats",
+        "luarc",
+        "pico",
+        "shrinko",
+        "sumneko"
+    ],
+    "files.associations": {
+        "*.lua": "lua"
+    },
+    "highlight.regexes": {
+        "(^[\\t ]*#include\\b[^\\r\\n]*)": {
+            "regexFlags": "gm",
+            "filterFileRegex": "\\.(lua|p8)$",
+            "decorations": [
+                {
+                    "color": "theme.editorCodeLens.foreground"
+                }
+            ]
+        }
+    },
+    "Lua.misc.parameters": [
+        "--develop=true"
+    ],
+    "Lua.runtime.plugin": "${workspaceFolder}/.vscode/lua/plugin.lua",
+    "python.terminal.useEnvFile": true
+}

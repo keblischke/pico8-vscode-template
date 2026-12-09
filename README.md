@@ -1,0 +1,210 @@
+# PICO-8 VSCode Template
+
+A project template for developing PICO-8 games in VS Code instead of
+working entirely inside the PICO-8 editor.
+
+The template keeps game source code in regular Lua files, provides PICO-8 API
+and syntax support for LuaLS, and assembles, minimizes, and launches the final
+cartridge with one command.
+
+## Requirements
+
+Install the following tools before starting:
+
+- [PICO-8](https://www.pico-8.com/) with the `pico8` executable available in `PATH`
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Git](https://git-scm.com/)
+- [Just](https://github.com/casey/just), used to run project workflows
+- [uv](https://docs.astral.sh/uv/), used to manage Python and build dependencies
+
+## Getting Started
+
+### 1. Create the project
+
+Clone or download this repository and open its root folder in VS Code.
+
+```sh
+git clone <repository-url> <project-name>
+cd <project-name>
+code .
+```
+
+### 2. Run the setup
+
+```sh
+just setup
+```
+
+The setup script prompts for a project name, optional description, author name,
+and author email. It then:
+
+1. Updates `pyproject.toml` with the project metadata.
+2. Updates the project name in `justfile`.
+3. Creates `build/<project-name>.p8` and points it to the generated Lua file.
+4. Downloads the PICO-8 LuaLS definitions into `vendor/luacats-pico8/`.
+5. Installs `shrinko8` through uv.
+6. Installs the VS Code Lua and highlight extensions.
+7. Reinitializes Git for the new project.
+8. Writes `.setup_complete` so setup cannot be run twice accidentally.
+
+If setup has already been marked complete, remove `.setup_complete` before running it again.
+
+### 3. Build and run
+
+Build the cartridge and launch it in PICO-8:
+
+```sh
+just build
+just run
+```
+
+To launch PICO-8 with the build directory as its root:
+
+```sh
+just pico
+```
+
+VS Code also includes a **Run PICO-8** launch configuration. It executes
+`just build run` from the workspace root.
+
+## Project Structure
+
+```text
+.
+├── .vscode/
+│   ├── lua/
+│   │   ├── plugin.lua          # LuaLS PICO-8 source transformations
+│   │   └── types/logger.lua    # LuaLS plugin logging types
+│   ├── extensions.json         # Recommended VS Code extensions
+│   ├── launch.json             # Build-and-run launch configuration
+│   └── settings.json           # LuaLS, highlighting, and editor settings
+├── build/
+│   └── <project-name>.p8       # PICO-8 cartridge assembly template
+├── src/
+│   ├── main.lua                # Entry point and PICO-8 lifecycle hooks
+│   ├── entities/               # Game objects and reusable behavior
+│   └── values/                 # Constants, configuration, and globals
+├── util/
+│   ├── build.py                # Resolves includes and prepares Lua source
+│   └── onboarding.sh           # Interactive project setup
+├── vendor/
+│   └── luacats-pico8/          # PICO-8 API definitions for LuaLS
+├── justfile                    # Project commands
+├── pyproject.toml              # Python project and dependency metadata
+└── uv.lock                     # Locked Python dependencies
+```
+
+The build and dependency directories are generated or downloaded locally and are ignored by Git.
+
+## Source Layout and Includes
+
+The game starts in [`src/main.lua`](src/main.lua). PICO-8's Lua source can be
+split across files with directives:
+
+```lua
+#include ../src/values/constants.lua
+#include ../src/entities/entity.lua
+```
+
+Paths in `#include` directives are resolved relative to the file that
+contains the directive. [`util/build.py`](util/build.py) recursively expands
+includes into one self-contained Lua file and removes comments and empty
+lines before the output is passed to `shrinko8`.
+
+To make a declaration available to included code while retaining `local` scope
+in the source project, add `---@export` immediately before the declaration:
+
+```lua
+---@export
+local Entity = {}
+```
+
+The export annotation is for template tooling. LuaLS exposes the declaration
+as a global for cross-file analysis, while the build script keeps normal
+PICO-8 Lua output behavior.
+
+## PICO-8 and VS Code Support
+
+This template provides PICO-8 support through both the Lua Language Server and a custom LuaLS plugin.
+
+### PICO-8 API definitions
+
+[`vendor/luacats-pico8/`](vendor/luacats-pico8/) supplies PICO-8 API,
+graphics, input, audio, map, memory, and system definitions to LuaLS through
+[`.luarc.json`](.luarc.json). This enables completions and type information
+for the PICO-8 Lua environment.
+
+LuaLS is configured for PICO-8's LuaJIT-style runtime while disabling runtime
+features that are not available in PICO-8. PICO-8-specific symbols such as
+`btn`, `circfill`, and `cls` are therefore recognized as game APIs instead of
+ordinary Lua diagnostics.
+
+### Custom LuaLS plugin
+
+The LuaLS plugin in [`.vscode/lua/plugin.lua`](.vscode/lua/plugin.lua) handles
+PICO-8-specific source syntax during static analysis:
+
+- Converts `#include` directives into Lua-compatible placeholders without changing source files.
+- Resolves `---@export` declarations across Lua modules.
+- Processes `.lua` files under `src/` and PICO-8 `.p8` cartridges.
+- Preserves source positions so diagnostics and navigation remain accurate.
+
+The plugin affects LuaLS analysis only. It does not modify files on disk or replace PICO-8's own cartridge assembly.
+
+The workspace highlight configuration also makes `#include` lines visually distinct in Lua and `.p8` files.
+
+### Build and cartridge support
+
+The build workflow does not use PICO-8 to assemble multiple source modules.
+It prepares the source and cartridge explicitly:
+
+1. `just build` synchronizes the locked uv environment.
+2. `util/build.py` recursively resolves `#include` directives.
+3. `util/build.py` removes Lua comments and whitespace-only lines while protecting comments and strings.
+4. The result is written to `build/<project-name>.lua`.
+5. `shrinko8` merges the prepared Lua into the `.p8` cartridge and writes a runnable `.p8.png` cartridge.
+
+The resulting `.p8.png` can be opened by PICO-8 and exported or shared as a normal PICO-8 cartridge.
+
+## Development Workflow
+
+A normal development loop is:
+
+1. Edit files under `src/`.
+2. Use LuaLS diagnostics, completions, and export annotations while coding.
+3. Run `just build` to assemble and minimize the cartridge.
+4. Run `just run` to test it in PICO-8.
+5. Repeat until the game is ready.
+
+Useful commands:
+
+| Command          | Description                                                        |
+| ---------------- | ------------------------------------------------------------------ |
+| `just build`     | Resolve source includes, generate Lua, and minimize the cartridge  |
+| `just run`       | Launch the built `.p8.png` cartridge in PICO-8                     |
+| `just build run` | Build and immediately run the cartridge                            |
+| `just pico`      | Open PICO-8 with `build/` as its root path                         |
+| `just check`     | Ask shrinko8 to report cartridge information and token counts      |
+| `just update`    | Update the PICO-8 LuaLS definitions and Python dependencies        |
+| `just clean`     | Remove virtual environments, build output, and vendored tooling    |
+
+## Updating the Template
+
+To update PICO-8 API definitions and Python dependencies:
+
+```sh
+just update
+```
+
+This pulls the latest `luacats-pico8` repository and upgrades uv dependencies
+while respecting the existing project configuration.
+
+## Cleaning the Workspace
+
+```sh
+just clean
+```
+
+This removes `.venv`, `build`, `vendor`, and Python cache directories. Run
+`just setup` only when initializing a fresh template copy; running it for an
+existing project is not the supported update workflow.

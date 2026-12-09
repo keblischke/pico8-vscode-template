@@ -1,0 +1,12 @@
+[project]
+name = "template"
+version = "0.1.0"
+description = "Description goes here."
+readme = "README.md"
+authors = [
+    { name = "John Doe", email = "john.doe@example.com" }
+]
+requires-python = ">=3.15.0, <3.16.0"
+dependencies = [
+    "shrinko>=1.2.7.6",
+]

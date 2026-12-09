@@ -1,0 +1,1 @@
+--- Pre-configured game parameters.
