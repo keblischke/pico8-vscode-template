@@ -96,7 +96,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "shrinko", specifier = ">=1.2.7.6" }]
+requires-dist = [{ name = "shrinko", specifier = ">=1.2.0,<1.3.0" }]
 
 [[package]]
 name = "watchdog"
