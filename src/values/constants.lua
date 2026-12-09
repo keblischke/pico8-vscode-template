@@ -1,4 +1,4 @@
---- Shared PICO-8 and game constants.
+--- Shared PICO-8 constants.
 
 --- Screen dimensions in pixels.
 ---@class SCREEN
