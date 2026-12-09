@@ -33,6 +33,10 @@ setup:
     @git init
 
     @echo ''
+    @echo 'Build project...'
+    @just build
+
+    @echo ''
     @touch .setup_complete
     @echo 'Setup completed successfully!'
 
