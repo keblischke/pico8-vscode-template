@@ -11,9 +11,9 @@ function _init()
     player = Entity.init(
         SCREEN.WIDTH / 2,
         SCREEN.HEIGHT / 2,
-        10,
-        COLORS.WHITE,
-        2
+        PLAYER_CONFIG.RADIUS,
+        PLAYER_CONFIG.COLOR,
+        PLAYER_CONFIG.SPEED
     )
 end
 
@@ -27,7 +27,7 @@ function _update()
 end
 
 function _draw()
-    cls(COLORS.BLACK)
+    cls(GAME_CONFIG.BACKGROUND)
 
     player:draw()
 end
