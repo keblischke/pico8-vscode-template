@@ -5,10 +5,10 @@
 #include ../src/values/settings.lua
 #include ../src/values/globals.lua
 
-#include ../src/entities/entity.lua
+#include ../src/entities/player.lua
 
 function _init()
-    player = Entity.init(
+    player = Player.init(
         SCREEN.WIDTH / 2,
         SCREEN.HEIGHT / 2,
         PLAYER_CONFIG.RADIUS,
