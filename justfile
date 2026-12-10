@@ -5,8 +5,8 @@ run: build
 
 build:
     uv sync --frozen
-    uv run ./util/build.py ./src/main.lua ./build/{{name}}.lua
-    uv run shrinko8 ./build/{{name}}.p8 ./build/{{name}}.p8.png --minify-safe-only
+    uv run shrinko8 ./build/{{name}}.p8 ./build/{{name}}.p8.png --minify-safe-only \
+        --script ./util/build.py --script-args ./src/main.lua
     @just check
 
 setup:

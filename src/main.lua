@@ -1,23 +1,23 @@
 --- Game entry point.
 
-#include ./src/values/constants/screen.lua
-#include ./src/values/constants/buttons.lua
-#include ./src/values/constants/players.lua
-#include ./src/values/constants/colors.lua
-#include ./src/values/constants/sprites.lua
-#include ./src/values/constants/fonts.lua
-#include ./src/values/constants/sounds.lua
+#include ./values/constants/screen.lua
+#include ./values/constants/buttons.lua
+#include ./values/constants/players.lua
+#include ./values/constants/colors.lua
+#include ./values/constants/sprites.lua
+#include ./values/constants/fonts.lua
+#include ./values/constants/sounds.lua
 
-#include ./src/values/config/game.lua
-#include ./src/values/config/player.lua
-#include ./src/values/config/texts.lua
+#include ./values/config/game.lua
+#include ./values/config/player.lua
+#include ./values/config/texts.lua
 
-#include ./src/values/settings.lua
+#include ./values/settings.lua
 
-#include ./src/values/globals/controller.lua
+#include ./values/globals/controller.lua
 
-#include ./src/entities/player.lua
-#include ./src/entities/text.lua
+#include ./entities/player.lua
+#include ./entities/text.lua
 
 function _init()
     controller = Controller.init(PLAYER.ONE)
