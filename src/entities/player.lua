@@ -2,11 +2,11 @@
 
 --- Player entity.
 ---@class Player
----@field x integer X position in pixels.
----@field y integer Y position in pixels.
----@field sprite integer Player sprite.
----@field size integer Player sprite size.
----@field speed integer Movement speed.
+---@field _x integer X position in pixels.
+---@field _y integer Y position in pixels.
+---@field _sprite integer Player sprite.
+---@field _size integer Player sprite size.
+---@field _speed integer Movement speed.
 ---@export
 local Player = {}
 Player.__index = Player
@@ -21,11 +21,11 @@ Player.__index = Player
 function Player.init(x, y, sprite, size, speed)
     local self = setmetatable({}, Player)
 
-    self.x = x
-    self.y = y
-    self.sprite = sprite
-    self.size = size
-    self.speed = speed
+    self._x = x
+    self._y = y
+    self._sprite = sprite
+    self._size = size
+    self._speed = speed or 1
 
     return self
 end
@@ -37,19 +37,19 @@ end
 ---@param movesDown boolean Whether to move down.
 function Player:update(movesLeft, movesRight, movesUp, movesDown)
     if movesLeft then
-        self.x -= self.speed
+        self._x -= self._speed
     elseif movesRight then
-        self.x += self.speed
+        self._x += self._speed
     end
 
     if movesUp then
-        self.y -= self.speed
+        self._y -= self._speed
     elseif movesDown then
-        self.y += self.speed
+        self._y += self._speed
     end
 end
 
 --- Draw the player to the screen.
 function Player:draw()
-    spr(self.sprite, self.x - self.size / 2, self.y - self.size / 2)
+    spr(self._sprite, self._x - self._size / 2, self._y - self._size / 2)
 end
