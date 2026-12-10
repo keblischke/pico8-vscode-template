@@ -1,0 +1,63 @@
+--- Global controller entity.
+---@class Controller
+---@field _player integer The player to control.
+---@field leftJustPressed boolean Whether left was just pressed.
+---@field leftIsPressed boolean Whether left is currently pressed.
+---@field rightJustPressed boolean Whether right was just pressed.
+---@field rightIsPressed boolean Whether right is currently pressed.
+---@field upJustPressed boolean Whether up was just pressed.
+---@field upIsPressed boolean Whether up is currently pressed.
+---@field downJustPressed boolean Whether down was just pressed.
+---@field downIsPressed boolean Whether down is currently pressed.
+---@field oJustPressed boolean Whether O was just pressed.
+---@field oIsPressed boolean Whether O is currently pressed.
+---@field xJustPressed boolean Whether X was just pressed.
+---@field xIsPressed boolean Whether X is currently pressed.
+---@export
+local Controller = {}
+Controller.__index = Controller
+
+--- Initialize a new controller.
+---@param player integer The player to control.
+---@return Controller controller The initialized controller.
+function Controller.init(player)
+    local self = setmetatable({}, Controller)
+
+    self._player = player
+
+    self.leftJustPressed = false
+    self.leftIsPressed = false
+    self.rightJustPressed = false
+    self.rightIsPressed = false
+    self.upJustPressed = false
+    self.upIsPressed = false
+    self.downJustPressed = false
+    self.downIsPressed = false
+    self.oJustPressed = false
+    self.oIsPressed = false
+    self.xJustPressed = false
+    self.xIsPressed = false
+
+    return self
+end
+
+--- Update the state of the controller.
+function Controller:update()
+    self.leftIsPressed = btn(BUTTON.LEFT, self._player)
+    self.leftJustPressed = btnp(BUTTON.LEFT, self._player)
+
+    self.rightIsPressed = btn(BUTTON.RIGHT, self._player)
+    self.rightJustPressed = btnp(BUTTON.RIGHT, self._player)
+
+    self.upIsPressed = btn(BUTTON.UP, self._player)
+    self.upJustPressed = btnp(BUTTON.UP, self._player)
+
+    self.downIsPressed = btn(BUTTON.DOWN, self._player)
+    self.downJustPressed = btnp(BUTTON.DOWN, self._player)
+
+    self.oIsPressed = btn(BUTTON.O, self._player)
+    self.oJustPressed = btnp(BUTTON.O, self._player)
+
+    self.xIsPressed = btn(BUTTON.X, self._player)
+    self.xJustPressed = btnp(BUTTON.X, self._player)
+end
