@@ -51,21 +51,55 @@ If setup has already been marked complete, remove `.setup_complete` before runni
 
 ### 3. Build and run
 
-Build the cartridge and launch it in PICO-8:
+Build the cartridge and launch it in PICO-8 with the build directory as its root:
 
 ```sh
-just build
 just run
 ```
 
-To launch PICO-8 with the build directory as its root:
+Build the cartridge:
+
+```sh
+just build
+```
+
+Launch PICO-8 with the build directory as its root:
 
 ```sh
 just pico
 ```
 
+### Checking the cartridge size
+
+To check the cartridge size of the current build:
+
+```sh
+just check
+```
+
+### Updating the Template
+
+To update PICO-8 API definitions and Python dependencies:
+
+```sh
+just update
+```
+
+This pulls the latest `luacats-pico8` repository and upgrades uv dependencies
+while respecting the existing project configuration.
+
+### Cleaning the Workspace
+
+```sh
+just clean
+```
+
+This removes `.venv`, `build`, `vendor`, and Python cache directories. Run
+`just setup` only when initializing a fresh template copy; running it for an
+existing project is not the supported update workflow.
+
 VS Code also includes a **Run PICO-8** launch configuration. It executes
-`just build run` from the workspace root.
+`just run` from the workspace root.
 
 ## Project Structure
 
@@ -177,7 +211,7 @@ A normal development loop is:
 4. Run `just run` to test it in PICO-8.
 5. Repeat until the game is ready.
 
-Useful commands:
+All commands:
 
 | Command          | Description                                                        |
 | ---------------- | ------------------------------------------------------------------ |
@@ -188,24 +222,3 @@ Useful commands:
 | `just check`     | Ask shrinko8 to report cartridge information and token counts      |
 | `just update`    | Update the PICO-8 LuaLS definitions and Python dependencies        |
 | `just clean`     | Remove virtual environments, build output, and vendored tooling    |
-
-## Updating the Template
-
-To update PICO-8 API definitions and Python dependencies:
-
-```sh
-just update
-```
-
-This pulls the latest `luacats-pico8` repository and upgrades uv dependencies
-while respecting the existing project configuration.
-
-## Cleaning the Workspace
-
-```sh
-just clean
-```
-
-This removes `.venv`, `build`, `vendor`, and Python cache directories. Run
-`just setup` only when initializing a fresh template copy; running it for an
-existing project is not the supported update workflow.
