@@ -10,12 +10,10 @@ local GAME_CONFIG = {
 
 --- Player configuration values.
 ---@class PLAYER_CONFIG
----@field RADIUS integer Player radius in pixels.
----@field COLOR integer Player color.
+---@field SPRITE integer Player sprite.
 ---@field SPEED integer Movement speed.
 ---@export
 local PLAYER_CONFIG = {
-    RADIUS = 10,
-    COLOR = COLORS.WHITE,
+    SPRITE = SPRITES.STAR,
     SPEED = 2,
 }

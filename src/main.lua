@@ -11,8 +11,7 @@ function _init()
     player = Player.init(
         SCREEN.WIDTH / 2,
         SCREEN.HEIGHT / 2,
-        PLAYER_CONFIG.RADIUS,
-        PLAYER_CONFIG.COLOR,
+        PLAYER_CONFIG.SPRITE,
         PLAYER_CONFIG.SPEED
     )
 end

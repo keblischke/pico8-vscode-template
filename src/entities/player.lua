@@ -4,8 +4,7 @@
 ---@class Player
 ---@field x integer X position in pixels.
 ---@field y integer Y position in pixels.
----@field radius integer Radius in pixels.
----@field color integer Circle color.
+---@field sprite integer Player sprite.
 ---@field speed integer Movement speed.
 ---@export
 local Player = {}
@@ -14,17 +13,15 @@ Player.__index = Player
 --- Initialize a new player.
 ---@param x integer Starting X position in pixels.
 ---@param y integer Starting Y position in pixels.
----@param radius integer Radius in pixels.
----@param color integer Circle color.
+---@param sprite integer Player sprite.
 ---@param speed integer Movement speed.
 --- @return Player player The initialized player.
-function Player.init(x, y, radius, color, speed)
+function Player.init(x, y, sprite, speed)
     local self = setmetatable({}, Player)
 
     self.x = x
     self.y = y
-    self.radius = radius
-    self.color = color
+    self.sprite = sprite
     self.speed = speed
 
     return self
@@ -51,5 +48,5 @@ end
 
 --- Draw the player to the screen.
 function Player:draw()
-    circfill(self.x, self.y, self.radius,self.color)
+    spr(self.sprite, self.x - 4, self.y - 4)
 end

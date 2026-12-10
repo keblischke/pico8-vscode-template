@@ -87,3 +87,11 @@ local COLORS = {
     PINK = 14,
     PEACH = 15,
 }
+
+--- Sprite mappings.
+---@class SPRITES
+---@field STAR integer Star sprite.
+---@export
+local SPRITES = {
+    STAR = 0,
+}
