@@ -13,7 +13,7 @@ sys.path.insert(0, str(UTIL))
 
 from preprocess import (
     resolve_includes,
-    remove_annotations,
+    flatten_constants,
 )
 
 
@@ -23,6 +23,6 @@ def preprocess_main(cart: Cart, args: Namespace, **_) -> None:
 
     source: str
     source = resolve_includes(path=entry)
-    source = remove_annotations(source=source)
+    source = flatten_constants(source=source)
 
     cart.code = to_p8str(source)

@@ -17,6 +17,7 @@
 ---@field PINK integer Pink color.
 ---@field PEACH integer Peach color.
 ---@export
+---@const
 local COLOR = {
     BLACK = 0,
     DARK_BLUE = 1,

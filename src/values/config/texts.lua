@@ -12,6 +12,7 @@
 ---@field WELCOME TextConfig Welcome text configuration values.
 ---@field TUTORIAL TextConfig Tutorial text configuration values.
 ---@export
+---@const
 local TEXT_CONFIG = {
     WELCOME = {
         CONTENT = "Hello, PICO-8!",

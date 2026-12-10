@@ -5,6 +5,7 @@
 ---@field LARGE integer 32x32 sprite size.
 ---@field HUGE integer 64x64 sprite size.
 ---@export
+---@const
 local SPRITE_SIZE = {
     SMALL = 8,
     MEDIUM = 16,
@@ -16,6 +17,7 @@ local SPRITE_SIZE = {
 ---@class SpriteMappings
 ---@field STAR integer Star sprite.
 ---@export
+---@const
 local SPRITE = {
     STAR = 0,
 }

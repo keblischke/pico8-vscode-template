@@ -13,6 +13,7 @@
 ---@field WIDTH FontWidths Font widths.
 ---@field HEIGHT FontHeights Font heights.
 ---@export
+---@const
 local FONT_SIZES = {
     WIDTH = {
         NORMAL = 4,

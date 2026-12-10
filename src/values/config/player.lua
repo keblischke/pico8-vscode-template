@@ -6,6 +6,7 @@
 ---@field SIZE integer Player sprite size.
 ---@field SPEED integer Movement speed.
 ---@export
+---@const
 local PLAYER_CONFIG = {
     START_X = SCREEN.WIDTH / 2,
     START_Y = SCREEN.HEIGHT / 2,

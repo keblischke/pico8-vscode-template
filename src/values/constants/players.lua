@@ -9,6 +9,7 @@
 ---@field SEVEN integer Seventh player.
 ---@field EIGHT integer Eighth player.
 ---@export
+---@const
 local PLAYER = {
     ONE = 0,
     TWO = 1,

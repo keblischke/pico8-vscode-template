@@ -7,6 +7,7 @@
 ---@field O integer O button.
 ---@field X integer X button.
 ---@export
+---@const
 local BUTTON = {
     LEFT = 0,
     RIGHT = 1,
