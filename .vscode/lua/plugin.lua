@@ -32,15 +32,49 @@ end
 ---@return TextDiff[] diffs List of export transformations.
 local function resolve_exports(text)
     local diffs = {}
+    local export_pattern = "%-%-%-@export[ \t]*\r?\n"
+    local comment_pattern = "^[ \t]*%-%-%-[^\r\n]*\r?\n"
+    local local_pattern = "^[ \t]*()local()[ \t]+"
+    local search_position = 1
 
-    for start, finish in text:gmatch(
-        "%-%-%-@export[ \t]*\r?\n[ \t]*()local()[ \t]+"
-    ) do
-        diffs[#diffs + 1] = {
-            start = start,
-            finish = finish - 1,
-            text = "     "
-        }
+    while true do
+        local export_start, export_finish = text:find(
+            export_pattern,
+            search_position
+        )
+
+        if not export_start then
+            break
+        end
+
+        local position = export_finish + 1
+
+        while true do
+            local _, comment_finish = text:sub(position):find(comment_pattern)
+
+            if not comment_finish then
+                break
+            end
+
+            position = position + comment_finish
+        end
+
+        local _, _, local_start, local_finish = text:sub(position):find(
+            local_pattern
+        )
+
+        if local_start then
+            local_start = position + local_start - 1
+            local_finish = position + local_finish - 1
+
+            diffs[#diffs + 1] = {
+                start = local_start,
+                finish = local_finish - 1,
+                text = "     "
+            }
+        end
+
+        search_position = export_finish + 1
     end
 
     return diffs
