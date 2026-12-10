@@ -6,6 +6,7 @@
 #include ../src/values/globals.lua
 
 #include ../src/entities/player.lua
+#include ../src/entities/text.lua
 
 function _init()
     player = Player.init(
@@ -14,6 +15,24 @@ function _init()
         PLAYER_CONFIG.SPRITE,
         PLAYER_CONFIG.SIZE,
         PLAYER_CONFIG.SPEED
+    )
+
+    welcome = Text.init(
+        WELCOME_TEXT_CONFIG.CONTENT,
+        SCREEN.WIDTH / 2,
+        24,
+        WELCOME_TEXT_CONFIG.COLOR,
+        WELCOME_TEXT_CONFIG.IS_WIDE,
+        WELCOME_TEXT_CONFIG.IS_TALL
+    )
+
+    tutorial = Text.init(
+        TUTORIAL_TEXT_CONFIG.CONTENT,
+        SCREEN.WIDTH / 2,
+        SCREEN.HEIGHT - 27,
+        TUTORIAL_TEXT_CONFIG.COLOR,
+        TUTORIAL_TEXT_CONFIG.IS_WIDE,
+        TUTORIAL_TEXT_CONFIG.IS_TALL
     )
 end
 
@@ -28,6 +47,9 @@ end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
+
+    welcome:draw()
+    tutorial:draw()
 
     player:draw()
 end

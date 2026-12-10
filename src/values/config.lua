@@ -19,3 +19,31 @@ local PLAYER_CONFIG = {
     SIZE = SPRITE_SIZES.SMALL,
     SPEED = 2,
 }
+
+--- Welcome text configuration values.
+---@class WELCOME_TEXT_CONFIG
+---@field CONTENT string Welcome text content.
+---@field COLOR integer Welcome text color.
+---@field IS_WIDE boolean Whether welcome text is wide.
+---@field IS_TALL boolean Whether welcome text is tall.
+---@export
+local WELCOME_TEXT_CONFIG = {
+    CONTENT = "Hello, PICO-8!",
+    COLOR = COLORS.WHITE,
+    IS_WIDE = true,
+    IS_TALL = true,
+}
+
+--- Tutorial text configuration values.
+---@class TUTORIAL_TEXT_CONFIG
+---@field CONTENT string Tutorial text content.
+---@field COLOR integer Tutorial text color.
+---@field IS_WIDE boolean Whether tutorial text is wide.
+---@field IS_TALL boolean Whether tutorial text is tall.
+---@export
+local TUTORIAL_TEXT_CONFIG = {
+    CONTENT = "Press arrow keys to move",
+    COLOR = COLORS.WHITE,
+    IS_WIDE = false,
+    IS_TALL = false,
+}
