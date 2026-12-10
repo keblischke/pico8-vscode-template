@@ -7,20 +7,31 @@ echo 'Welcome to the PICO-8 project template!'
 echo 'Please enter the following onboarding information to start the setup.'
 echo ''
 
-read -r -p "Project name: " name
+read -r -p "Project title: " project_title
+read -r -p "Artifact title: " artifact_title
 read -r -p "Project description (optional): " description
 read -r -p "Author name (optional): " author
 read -r -p "Author email (optional): " email
 
 echo ''
 
-if [[ -z "$name" ]]; then
-    echo "Project name must not be empty." >&2
+if [[ -z "$project_title" ]]; then
+    echo "Project title must not be empty." >&2
     exit 1
 fi
 
-sed -i "s/^name = .*/name = \"$name\"/" pyproject.toml
-sed -i "s/^name := .*/name := \"$name\"/" justfile
+if [[ -z "$artifact_title" ]]; then
+    echo "Artifact title must not be empty." >&2
+    exit 1
+fi
+
+if [[ ! "$artifact_title" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+    echo "Artifact title must contain only lowercase letters, numbers and hyphens." >&2
+    exit 1
+fi
+
+sed -i "s/^name = .*/name = \"$artifact_title\"/" pyproject.toml
+sed -i "s/^name := .*/name := \"$artifact_title\"/" justfile
 
 if [[ -n "$description" ]]; then
     sed -i "s/^description = .*/description = \"$description\"/" pyproject.toml
@@ -44,8 +55,24 @@ else
     sed -i '/^authors = \[/,/^\]/d' pyproject.toml
 fi
 
-mkdir build/
-cat > "./build/$name.p8" <<EOF
+mkdir -p cartridge/
+
+if [[ -n "$author" ]]; then
+    subtitle="by $author"
+else
+    subtitle=""
+fi
+
+cat > "./cartridge/cartridge.ini" <<EOF
+title = $project_title
+subtitle = $subtitle
+image = ./cartridge/cartridge.png
+EOF
+
+# Create the initial cartridge.
+mkdir -p build/
+
+cat > "./build/$artifact_title.p8" <<EOF
 pico-8 cartridge // http://www.pico-8.com
 version 43
 

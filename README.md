@@ -199,6 +199,41 @@ or unexpected behavior:
 - Shadowing constant table identifiers.
 - Referencing constant tables before their declaration.
 
+### Cartridge Customization
+
+The cartridge's title, subtitle and label image can be customized through
+[`cartridge/cartridge.conf`](cartridge/cartridge.conf):
+
+```ini
+title = PICO-8 VS Code Template
+subtitle = by keblischke
+image = ./cartridge/cartridge.png
+```
+
+The following configuration options are available:
+
+| Option     | Description                                                           |
+| ---------- | --------------------------------------------------------------------- |
+| `title`    | The title displayed on the cartridge.                                 |
+| `subtitle` | The secondary text displayed below the title.                         |
+| `image`    | The path to the cartridge's label image relative to the project root. |
+
+These values are automatically applied by [`util/build.py`](util/build.py) during
+postprocessing, after minification and before the final `.p8.png` cartridge is
+generated.
+
+**!! IMPORTANT !!**
+The label image must be a PNG file with a resolution of 128 × 128 pixels.
+Its colors are automatically mapped to the PICO-8 color palette.
+
+To apply changes to the cartridge configuration, simply rebuild the project:
+
+```sh
+just build
+```
+
+No manual modification of the generated cartridge is required.
+
 ## PICO-8 and VS Code Support
 
 This template provides PICO-8 support through both the Lua Language Server and a

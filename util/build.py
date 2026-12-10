@@ -11,6 +11,9 @@ ROOT: Path = UTIL.parent
 
 sys.path.insert(0, str(UTIL))
 
+from postprocess import (
+    set_cartridge_data,
+)
 from preprocess import (
     resolve_includes,
     flatten_constants,
@@ -26,3 +29,8 @@ def preprocess_main(cart: Cart, args: Namespace, **_) -> None:
     source = flatten_constants(source=source)
 
     cart.code = to_p8str(source)
+
+
+def postprocess_main(cart: Cart, **_) -> None:
+    """Applies cartridge metadata after minification."""
+    set_cartridge_data(cart=cart, root=ROOT)
