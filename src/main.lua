@@ -10,8 +10,8 @@
 
 function _init()
     player = Player.init(
-        SCREEN.WIDTH / 2,
-        SCREEN.HEIGHT / 2,
+        PLAYER_CONFIG.START_X,
+        PLAYER_CONFIG.START_Y,
         PLAYER_CONFIG.SPRITE,
         PLAYER_CONFIG.SIZE,
         PLAYER_CONFIG.SPEED
@@ -19,8 +19,8 @@ function _init()
 
     welcome = Text.init(
         WELCOME_TEXT_CONFIG.CONTENT,
-        SCREEN.WIDTH / 2,
-        24,
+        WELCOME_TEXT_CONFIG.X,
+        WELCOME_TEXT_CONFIG.Y,
         WELCOME_TEXT_CONFIG.COLOR,
         WELCOME_TEXT_CONFIG.IS_WIDE,
         WELCOME_TEXT_CONFIG.IS_TALL
@@ -28,8 +28,8 @@ function _init()
 
     tutorial = Text.init(
         TUTORIAL_TEXT_CONFIG.CONTENT,
-        SCREEN.WIDTH / 2,
-        SCREEN.HEIGHT - 27,
+        TUTORIAL_TEXT_CONFIG.X,
+        TUTORIAL_TEXT_CONFIG.Y,
         TUTORIAL_TEXT_CONFIG.COLOR,
         TUTORIAL_TEXT_CONFIG.IS_WIDE,
         TUTORIAL_TEXT_CONFIG.IS_TALL
