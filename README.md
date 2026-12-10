@@ -102,14 +102,15 @@ The game starts in [`src/main.lua`](src/main.lua). PICO-8's Lua source can be
 split across files with directives:
 
 ```lua
-#include ../src/values/constants.lua
-#include ../src/entities/entity.lua
+#include ./src/values/constants.lua
+#include ./src/entities/entity.lua
 ```
 
-Paths in `#include` directives are resolved relative to the file that
-contains the directive. [`util/build.py`](util/build.py) recursively expands
-includes into one self-contained Lua file and removes comments and empty
-lines before the output is passed to `shrinko8`.
+Paths beginning with `./` are resolved from the project root. Other paths are
+resolved relative to the file that contains the directive.
+[`util/build.py`](util/build.py) recursively expands includes into one
+self-contained Lua file and removes comments and empty lines before the output
+is passed to `shrinko8`.
 
 To make a declaration available to included code while retaining `local` scope
 in the source project, add `---@export` immediately before the declaration:

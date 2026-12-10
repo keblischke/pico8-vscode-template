@@ -32,7 +32,9 @@ def _resolve_includes(path: Path, stack: tuple[Path, ...] = ()) -> str:
     source: str = path.read_text(encoding="utf-8")
 
     def _replace(match: re.Match) -> str:
-        include_path: Path = (path.parent / match.group(1).strip()).resolve()
+        include: str = match.group(1).strip()
+        base: Path = ROOT if include.startswith("./") else path.parent
+        include_path: Path = (base / include).resolve()
 
         return _resolve_includes(path=include_path, stack=(*stack, path))
 
