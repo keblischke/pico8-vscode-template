@@ -1,7 +1,7 @@
 --- Pre-configured game parameters.
 
 --- Game configuration values.
----@class GAME_CONFIG
+---@class GameConfig
 ---@field BACKGROUND integer Game background color.
 ---@export
 local GAME_CONFIG = {
@@ -9,7 +9,7 @@ local GAME_CONFIG = {
 }
 
 --- Player configuration values.
----@class PLAYER_CONFIG
+---@class PlayerConfig
 ---@field START_X integer Player starting X position.
 ---@field START_Y integer Player starting Y position.
 ---@field SPRITE integer Player sprite.

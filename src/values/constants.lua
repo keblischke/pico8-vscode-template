@@ -1,7 +1,7 @@
 --- Shared PICO-8 constants.
 
 --- Screen dimensions in pixels.
----@class SCREEN
+---@class ScreenDimensions
 ---@field WIDTH integer Screen width in pixels.
 ---@field HEIGHT integer Screen height in pixels.
 ---@export
@@ -11,7 +11,7 @@ local SCREEN = {
 }
 
 --- Button mappings.
----@class BUTTON
+---@class ButtonMappings
 ---@field LEFT integer Left button.
 ---@field RIGHT integer Right button.
 ---@field UP integer Up button.
@@ -29,7 +29,7 @@ local BUTTON = {
 }
 
 --- Player mappings.
----@class PLAYER
+---@class PlayerMappings
 ---@field ONE integer First player.
 ---@field TWO integer Second player.
 ---@field THREE integer Third player.
@@ -51,7 +51,7 @@ local PLAYER = {
 }
 
 --- Color mappings.
----@class COLOR
+---@class ColorMappings
 ---@field BLACK integer Black color.
 ---@field DARK_BLUE integer Dark blue color.
 ---@field DARK_PURPLE integer Dark purple color.
@@ -89,7 +89,7 @@ local COLOR = {
 }
 
 --- Sprite sizes.
----@class SPRITE_SIZE
+---@class SpriteSizes
 ---@field SMALL integer 8x8 sprite size.
 ---@field MEDIUM integer 16x16 sprite size.
 ---@field LARGE integer 32x32 sprite size.
@@ -103,7 +103,7 @@ local SPRITE_SIZE = {
 }
 
 --- Sprite mappings.
----@class SPRITE
+---@class SpriteMappings
 ---@field STAR integer Star sprite.
 ---@export
 local SPRITE = {
