@@ -1,12 +1,13 @@
 name := "template"
 
-run:
-    pico8 -run ./build/{{name}}.p8.png
+run: build
+    pico8 -root_path ./build/ -run ./build/{{name}}.p8.png
 
 build:
     uv sync --frozen
     uv run ./util/build.py ./src/main.lua ./build/{{name}}.lua
     uv run shrinko8 ./build/{{name}}.p8 ./build/{{name}}.p8.png --minify-safe-only
+    @just check
 
 setup:
     @test ! -f .setup_complete || (echo "Setup already completed." >&2; exit 1)

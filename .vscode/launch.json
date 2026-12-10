@@ -5,7 +5,7 @@
             "name": "Run PICO-8",
             "type": "node-terminal",
             "request": "launch",
-            "command": "exec just build run",
+            "command": "exec just run",
             "cwd": "${workspaceFolder}"
         }
     ]
