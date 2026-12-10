@@ -26,13 +26,22 @@ function _init()
         TEXT_CONFIG.WELCOME.IS_TALL
     )
 
-    tutorial = Text.init(
-        TEXT_CONFIG.TUTORIAL.CONTENT,
-        TEXT_CONFIG.TUTORIAL.X,
-        TEXT_CONFIG.TUTORIAL.Y,
-        TEXT_CONFIG.TUTORIAL.COLOR,
-        TEXT_CONFIG.TUTORIAL.IS_WIDE,
-        TEXT_CONFIG.TUTORIAL.IS_TALL
+    moveTutorial = Text.init(
+        TEXT_CONFIG.MOVE_TUTORIAL.CONTENT,
+        TEXT_CONFIG.MOVE_TUTORIAL.X,
+        TEXT_CONFIG.MOVE_TUTORIAL.Y,
+        TEXT_CONFIG.MOVE_TUTORIAL.COLOR,
+        TEXT_CONFIG.MOVE_TUTORIAL.IS_WIDE,
+        TEXT_CONFIG.MOVE_TUTORIAL.IS_TALL
+    )
+
+    soundTutorial = Text.init(
+        TEXT_CONFIG.SOUND_TUTORIAL.CONTENT,
+        TEXT_CONFIG.SOUND_TUTORIAL.X,
+        TEXT_CONFIG.SOUND_TUTORIAL.Y,
+        TEXT_CONFIG.SOUND_TUTORIAL.COLOR,
+        TEXT_CONFIG.SOUND_TUTORIAL.IS_WIDE,
+        TEXT_CONFIG.SOUND_TUTORIAL.IS_TALL
     )
 end
 
@@ -43,13 +52,18 @@ function _update()
         btn(BUTTON.UP),
         btn(BUTTON.DOWN)
     )
+
+    if btn(BUTTON.O) then
+        sfx(SOUND.BLIP)
+    end
 end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
 
     welcome:draw()
-    tutorial:draw()
+    moveTutorial:draw()
+    soundTutorial:draw()
 
     player:draw()
 end

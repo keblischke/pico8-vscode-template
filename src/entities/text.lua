@@ -69,14 +69,14 @@ function Text:setPosition(x, y)
     end
 
     if self._isTall then
-        self._y = y - 12 / 2
+        self._y = y - FONT_SIZES.HEIGHT.TALL / 2
     else
-        self._y = y - 6 / 2
+        self._y = y - FONT_SIZES.HEIGHT.NORMAL / 2
     end
 
     if self._isWide then
-        self._x = x - (length * 8) / 2
+        self._x = x - (length * FONT_SIZES.WIDTH.WIDE) / 2
     else
-        self._x = x - (length * 4) / 2
+        self._x = x - (length * FONT_SIZES.WIDTH.NORMAL) / 2
     end
 end

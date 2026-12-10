@@ -47,10 +47,18 @@ local TEXT_CONFIG = {
         IS_WIDE = true,
         IS_TALL = true,
     },
-    TUTORIAL = {
-        CONTENT = "Press arrow keys to move",
+    MOVE_TUTORIAL = {
+        CONTENT = "Press d-pad to move",
         X = SCREEN.WIDTH / 2,
-        Y = SCREEN.HEIGHT - 13,
+        Y = SCREEN.HEIGHT - FONT_SIZES.HEIGHT.NORMAL / 2 - 20,
+        COLOR = COLOR.DARK_PURPLE,
+        IS_WIDE = false,
+        IS_TALL = false,
+    },
+    SOUND_TUTORIAL = {
+        CONTENT = "Press O to play sound",
+        X = SCREEN.WIDTH / 2,
+        Y = SCREEN.HEIGHT - FONT_SIZES.HEIGHT.NORMAL / 2 - 10,
         COLOR = COLOR.DARK_PURPLE,
         IS_WIDE = false,
         IS_TALL = false,
