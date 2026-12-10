@@ -88,6 +88,20 @@ local COLORS = {
     PEACH = 15,
 }
 
+--- Sprite sizes.
+---@class SPRITE_SIZES
+---@field SMALL integer 8x8 sprite size.
+---@field MEDIUM integer 16x16 sprite size.
+---@field LARGE integer 32x32 sprite size.
+---@field HUGE integer 64x64 sprite size.
+---@export
+local SPRITE_SIZES = {
+    SMALL = 8,
+    MEDIUM = 16,
+    LARGE = 32,
+    HUGE = 64,
+}
+
 --- Sprite mappings.
 ---@class SPRITES
 ---@field STAR integer Star sprite.

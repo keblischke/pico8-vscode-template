@@ -12,6 +12,7 @@ function _init()
         SCREEN.WIDTH / 2,
         SCREEN.HEIGHT / 2,
         PLAYER_CONFIG.SPRITE,
+        PLAYER_CONFIG.SIZE,
         PLAYER_CONFIG.SPEED
     )
 end

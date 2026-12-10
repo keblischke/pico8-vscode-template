@@ -5,6 +5,7 @@
 ---@field x integer X position in pixels.
 ---@field y integer Y position in pixels.
 ---@field sprite integer Player sprite.
+---@field size integer Player sprite size.
 ---@field speed integer Movement speed.
 ---@export
 local Player = {}
@@ -14,14 +15,16 @@ Player.__index = Player
 ---@param x integer Starting X position in pixels.
 ---@param y integer Starting Y position in pixels.
 ---@param sprite integer Player sprite.
+---@param size integer Player sprite size.
 ---@param speed integer Movement speed.
 --- @return Player player The initialized player.
-function Player.init(x, y, sprite, speed)
+function Player.init(x, y, sprite, size, speed)
     local self = setmetatable({}, Player)
 
     self.x = x
     self.y = y
     self.sprite = sprite
+    self.size = size
     self.speed = speed
 
     return self
@@ -48,5 +51,5 @@ end
 
 --- Draw the player to the screen.
 function Player:draw()
-    spr(self.sprite, self.x - 4, self.y - 4)
+    spr(self.sprite, self.x - self.size / 2, self.y - self.size / 2)
 end

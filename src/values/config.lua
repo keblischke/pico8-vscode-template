@@ -11,9 +11,11 @@ local GAME_CONFIG = {
 --- Player configuration values.
 ---@class PLAYER_CONFIG
 ---@field SPRITE integer Player sprite.
+---@field SIZE integer Player sprite size.
 ---@field SPEED integer Movement speed.
 ---@export
 local PLAYER_CONFIG = {
     SPRITE = SPRITES.STAR,
+    SIZE = SPRITE_SIZES.SMALL,
     SPEED = 2,
 }
