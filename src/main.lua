@@ -8,7 +8,10 @@
 #include ./src/values/constants/fonts.lua
 #include ./src/values/constants/sounds.lua
 
-#include ./src/values/config.lua
+#include ./src/values/config/game.lua
+#include ./src/values/config/player.lua
+#include ./src/values/config/texts.lua
+
 #include ./src/values/settings.lua
 #include ./src/values/globals.lua
 
