@@ -5,7 +5,7 @@
 ---@field BACKGROUND integer Game background color.
 ---@export
 local GAME_CONFIG = {
-    BACKGROUND = COLORS.DARK_GRAY,
+    BACKGROUND = COLOR.PINK,
 }
 
 --- Player configuration values.
@@ -19,8 +19,8 @@ local GAME_CONFIG = {
 local PLAYER_CONFIG = {
     START_X = SCREEN.WIDTH / 2,
     START_Y = SCREEN.HEIGHT / 2,
-    SPRITE = SPRITES.STAR,
-    SIZE = SPRITE_SIZES.SMALL,
+    SPRITE = SPRITE.STAR,
+    SIZE = SPRITE_SIZE.SMALL,
     SPEED = 2,
 }
 
@@ -37,7 +37,7 @@ local WELCOME_TEXT_CONFIG = {
     CONTENT = "Hello, PICO-8!",
     X = SCREEN.WIDTH / 2,
     Y = 16,
-    COLOR = COLORS.WHITE,
+    COLOR = COLOR.DARK_PURPLE,
     IS_WIDE = true,
     IS_TALL = true,
 }
@@ -55,7 +55,7 @@ local TUTORIAL_TEXT_CONFIG = {
     CONTENT = "Press arrow keys to move",
     X = SCREEN.WIDTH / 2,
     Y = SCREEN.HEIGHT - 13,
-    COLOR = COLORS.WHITE,
+    COLOR = COLOR.DARK_PURPLE,
     IS_WIDE = false,
     IS_TALL = false,
 }

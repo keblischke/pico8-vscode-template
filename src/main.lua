@@ -38,10 +38,10 @@ end
 
 function _update()
     player:update(
-        btn(BUTTONS.LEFT),
-        btn(BUTTONS.RIGHT),
-        btn(BUTTONS.UP),
-        btn(BUTTONS.DOWN)
+        btn(BUTTON.LEFT),
+        btn(BUTTON.RIGHT),
+        btn(BUTTON.UP),
+        btn(BUTTON.DOWN)
     )
 end
 

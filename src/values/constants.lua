@@ -11,7 +11,7 @@ local SCREEN = {
 }
 
 --- Button mappings.
----@class BUTTONS
+---@class BUTTON
 ---@field LEFT integer Left button.
 ---@field RIGHT integer Right button.
 ---@field UP integer Up button.
@@ -19,7 +19,7 @@ local SCREEN = {
 ---@field O integer O button.
 ---@field X integer X button.
 ---@export
-local BUTTONS = {
+local BUTTON = {
     LEFT = 0,
     RIGHT = 1,
     UP = 2,
@@ -29,7 +29,7 @@ local BUTTONS = {
 }
 
 --- Player mappings.
----@class PLAYERS
+---@class PLAYER
 ---@field ONE integer First player.
 ---@field TWO integer Second player.
 ---@field THREE integer Third player.
@@ -39,7 +39,7 @@ local BUTTONS = {
 ---@field SEVEN integer Seventh player.
 ---@field EIGHT integer Eighth player.
 ---@export
-local PLAYERS = {
+local PLAYER = {
     ONE = 0,
     TWO = 1,
     THREE = 2,
@@ -51,7 +51,7 @@ local PLAYERS = {
 }
 
 --- Color mappings.
----@class COLORS
+---@class COLOR
 ---@field BLACK integer Black color.
 ---@field DARK_BLUE integer Dark blue color.
 ---@field DARK_PURPLE integer Dark purple color.
@@ -69,7 +69,7 @@ local PLAYERS = {
 ---@field PINK integer Pink color.
 ---@field PEACH integer Peach color.
 ---@export
-local COLORS = {
+local COLOR = {
     BLACK = 0,
     DARK_BLUE = 1,
     DARK_PURPLE = 2,
@@ -89,13 +89,13 @@ local COLORS = {
 }
 
 --- Sprite sizes.
----@class SPRITE_SIZES
+---@class SPRITE_SIZE
 ---@field SMALL integer 8x8 sprite size.
 ---@field MEDIUM integer 16x16 sprite size.
 ---@field LARGE integer 32x32 sprite size.
 ---@field HUGE integer 64x64 sprite size.
 ---@export
-local SPRITE_SIZES = {
+local SPRITE_SIZE = {
     SMALL = 8,
     MEDIUM = 16,
     LARGE = 32,
@@ -103,9 +103,9 @@ local SPRITE_SIZES = {
 }
 
 --- Sprite mappings.
----@class SPRITES
+---@class SPRITE
 ---@field STAR integer Star sprite.
 ---@export
-local SPRITES = {
+local SPRITE = {
     STAR = 0,
 }

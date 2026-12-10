@@ -28,7 +28,7 @@ function Text.init(content, x, y, color, isWide, isTall)
     self._y = y
     self._isWide = isWide or false
     self._isTall = isTall or false
-    self._color = color or COLORS.WHITE
+    self._color = color or COLOR.WHITE
 
     self:setContent(self._content)
     self:setPosition(self._x, self._y)
