@@ -148,7 +148,7 @@ self-contained Lua file and removes comments and empty lines before the output
 is passed to `shrinko8`.
 
 To make a declaration available to included code while retaining `local` scope
-in the source project, add `---@export` immediately before the declaration:
+in the source project, add `---@export` before the declaration:
 
 ```lua
 ---@export
@@ -158,6 +158,46 @@ local Entity = {}
 The export annotation is for template tooling. LuaLS exposes the declaration
 as a global for cross-file analysis, while the build script keeps normal
 PICO-8 Lua output behavior.
+
+## Constant Tables
+
+Tables can be marked as compile-time constants using the `---@const` annotation:
+
+```lua
+---@const
+local SCREEN = {
+    WIDTH = 128,
+    HEIGHT = 128,
+}
+```
+
+During the build process, [`util/build.py`](util/build.py) flattens these tables into
+individual scalar constants by joining their nested identifiers using underscores
+as separators:
+
+```lua
+--[[$const]]
+local SCREEN_WIDTH = 128
+--[[$const]]
+local SCREEN_HEIGHT = 128
+```
+
+All subsequent static references are rewritten accordingly. Nested tables and
+expressions referencing previously declared constants are also supported.
+
+The generated constants are marked with Shrinko8's `$const` hint to enable
+compile-time constant inlining.
+
+**!! WARNING !!**
+The following operations are unsupported and may result in incorrect
+or unexpected behavior:
+
+- Accessing constant tables using dynamic indices.
+- Passing constant tables or nested tables as arguments.
+- Declaring identifiers that collide with generated constant names.
+- Modifying constant table fields after their declaration.
+- Shadowing constant table identifiers.
+- Referencing constant tables before their declaration.
 
 ## PICO-8 and VS Code Support
 
