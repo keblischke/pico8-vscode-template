@@ -15,11 +15,6 @@ setup:
     @./util/onboarding.sh
 
     @echo ''
-    @echo 'Pull PICO-8 Lua-LSP extension...'
-    @mkdir vendor/
-    @git -C vendor/ clone https://github.com/Teajey/luacats-pico8.git
-
-    @echo ''
     @echo 'Set up Python tooling...'
     @uv add shrinko
 

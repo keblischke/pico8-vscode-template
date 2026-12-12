@@ -40,15 +40,14 @@
         "//"
     ],
     "runtime.plugin": ".vscode/lua/plugin.lua",
-    "runtime.version": "LuaJIT",
+    "runtime.version": "Lua 5.2",
     "workspace.checkThirdParty": false,
     "workspace.ignoreDir": [
         ".vscode/lua",
-        "build",
-        "vendor"
+        "build"
     ],
     "workspace.library": [
         "./.vscode/lua/types",
-        "./vendor/luacats-pico8/"
+        "${addons}/pico8/module/library"
     ]
 }
