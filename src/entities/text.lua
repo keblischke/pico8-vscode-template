@@ -60,23 +60,19 @@ end
 ---@param y integer Y position in pixels.
 function Text:setPosition(x, y)
     local length = #self._content
+    local width = FONT_SIZES.WIDTH.NORMAL
+    local height = FONT_SIZES.HEIGHT.NORMAL
 
     if self._isWide then
         length -= #"\^w"
+        width = FONT_SIZES.WIDTH.WIDE
     end
+
     if self._isTall then
         length -= #"\^t"
+        height = FONT_SIZES.HEIGHT.TALL
     end
 
-    if self._isTall then
-        self._y = y - FONT_SIZES.HEIGHT.TALL / 2
-    else
-        self._y = y - FONT_SIZES.HEIGHT.NORMAL / 2
-    end
-
-    if self._isWide then
-        self._x = x - (length * FONT_SIZES.WIDTH.WIDE) / 2
-    else
-        self._x = x - (length * FONT_SIZES.WIDTH.NORMAL) / 2
-    end
+    self._x = x - (length * width) / 2
+    self._y = y - height / 2
 end
