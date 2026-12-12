@@ -37,7 +37,6 @@ setup:
     @echo 'Setup completed successfully!'
 
 update:
-    git -C vendor/luacats-pico8 pull
     uv sync --upgrade
 
 check:
@@ -47,5 +46,5 @@ pico:
     pico8 -root_path ./build/
 
 clean:
-    rm -rf .venv/ build/ vendor/
+    rm -rf .venv/ build/
     find . -type d -name "__pycache__" -prune -exec rm -rf {} +
