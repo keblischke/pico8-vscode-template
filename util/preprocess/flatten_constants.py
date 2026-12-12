@@ -20,6 +20,18 @@ PROTECTED_PATTERN: re.Pattern[str] = re.compile(
 )
 
 
+def _strip_table_comments(source: str) -> str:
+    """Replaces Lua doc comments with whitespace while preserving strings and line breaks."""
+    def replace_comment(match: re.Match[str]) -> str:
+        token: str = match.group()
+        if token.startswith("---"):
+            return re.sub(r"[^\r\n]+", " ", token)
+
+        return token
+
+    return PROTECTED_PATTERN.sub(replace_comment, source)
+
+
 def _find_table_end(source: str, start: int) -> int:
     """Finds the closing brace of a nested table."""
     depth: int = 0
@@ -154,7 +166,7 @@ def flatten_constants(source: str) -> str:
         end: int = _find_table_end(source, start)
 
         fields: dict[str, str] = _flatten_table(
-            source=source[start + 1:end],
+            source=_strip_table_comments(source[start + 1:end]),
             prefix=name,
         )
 
