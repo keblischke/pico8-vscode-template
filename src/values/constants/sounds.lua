@@ -1,8 +1,10 @@
 --- Sound mappings.
----@class SoundMappings
----@field BLIP integer Blip sound.
+---@enum SoundMappings
 ---@export
 ---@const
 local SOUND = {
+
+    --- Blip sound.
     BLIP = 0,
+
 }

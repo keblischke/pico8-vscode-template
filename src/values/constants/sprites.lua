@@ -1,23 +1,34 @@
 --- Sprite sizes.
----@class SpriteSizes
----@field SMALL integer 8x8 sprite size.
----@field MEDIUM integer 16x16 sprite size.
----@field LARGE integer 32x32 sprite size.
----@field HUGE integer 64x64 sprite size.
+---@enum SpriteSizes
 ---@export
 ---@const
 local SPRITE_SIZE = {
+
+    --- 8x8 sprite size.
+    ---@type integer
     SMALL = 8,
+
+    --- 16x16 sprite size.
+    ---@type integer
     MEDIUM = 16,
+
+    --- 32x32 sprite size.
+    ---@type integer
     LARGE = 32,
+
+    --- 64x64 sprite size.
+    ---@type integer
     HUGE = 64,
+
 }
 
 --- Sprite mappings.
----@class SpriteMappings
----@field STAR integer Star sprite.
+---@enum SpriteMappings
 ---@export
 ---@const
 local SPRITE = {
+
+    --- Star sprite.
     STAR = 0,
+
 }

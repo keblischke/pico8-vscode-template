@@ -1,6 +1,6 @@
 --- Global controller entity.
 ---@class Controller
----@field _player integer The player to control.
+---@field private _player PlayerMappings The player to control.
 ---@field leftJustPressed boolean Whether left was just pressed.
 ---@field leftIsPressed boolean Whether left is currently pressed.
 ---@field rightJustPressed boolean Whether right was just pressed.
@@ -18,7 +18,7 @@ local Controller = {}
 Controller.__index = Controller
 
 --- Initialize a new controller.
----@param player integer The player to control.
+---@param player PlayerMappings The player to control.
 ---@return Controller controller The initialized controller.
 function Controller.init(player)
     local self = setmetatable({}, Controller)
@@ -43,21 +43,21 @@ end
 
 --- Update the state of the controller.
 function Controller:update()
-    self.leftIsPressed = btn(BUTTON.LEFT, self._player)
+    self.leftIsPressed = btn(BUTTON.LEFT, self._player) --[[@as boolean]]
     self.leftJustPressed = btnp(BUTTON.LEFT, self._player)
 
-    self.rightIsPressed = btn(BUTTON.RIGHT, self._player)
+    self.rightIsPressed = btn(BUTTON.RIGHT, self._player) --[[@as boolean]]
     self.rightJustPressed = btnp(BUTTON.RIGHT, self._player)
 
-    self.upIsPressed = btn(BUTTON.UP, self._player)
+    self.upIsPressed = btn(BUTTON.UP, self._player) --[[@as boolean]]
     self.upJustPressed = btnp(BUTTON.UP, self._player)
 
-    self.downIsPressed = btn(BUTTON.DOWN, self._player)
+    self.downIsPressed = btn(BUTTON.DOWN, self._player) --[[@as boolean]]
     self.downJustPressed = btnp(BUTTON.DOWN, self._player)
 
-    self.oIsPressed = btn(BUTTON.O, self._player)
+    self.oIsPressed = btn(BUTTON.O, self._player) --[[@as boolean]]
     self.oJustPressed = btnp(BUTTON.O, self._player)
 
-    self.xIsPressed = btn(BUTTON.X, self._player)
+    self.xIsPressed = btn(BUTTON.X, self._player) --[[@as boolean]]
     self.xJustPressed = btnp(BUTTON.X, self._player)
 end

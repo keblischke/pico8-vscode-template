@@ -1,8 +1,11 @@
 --- Game configuration values.
 ---@class GameConfig
----@field BACKGROUND integer Game background color.
 ---@export
 ---@const
 local GAME_CONFIG = {
+
+    --- Game background color.
+    ---@type ColorMappings
     BACKGROUND = COLOR.PINK,
+
 }

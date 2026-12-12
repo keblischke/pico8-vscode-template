@@ -2,20 +2,20 @@
 
 --- Text entity.
 ---@class Text
----@field _content string Text content.
----@field _x integer X center position in pixels.
----@field _y integer Y center position in pixels.
----@field _color integer Text color.
----@field _isWide boolean Whether to use wide text.
----@field _isTall boolean Whether to use tall text.
+---@field private _content string Text content.
+---@field private _x integer X center position in pixels.
+---@field private _y integer Y center position in pixels.
+---@field private _color integer Text color.
+---@field private _isWide boolean Whether to use wide text.
+---@field private _isTall boolean Whether to use tall text.
 ---@export
 local Text = {}
 Text.__index = Text
 
 --- Initialize a new text.
 ---@param content string Text content.
----@param x integer X position in pixels.
----@param y integer Y position in pixels.
+---@param x integer Starting X center position in pixels.
+---@param y integer Starting Y center position in pixels.
 ---@param color integer Text color.
 ---@param isWide boolean Whether to use wide text.
 ---@param isTall boolean Whether to use tall text.

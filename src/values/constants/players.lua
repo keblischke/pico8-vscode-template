@@ -1,22 +1,31 @@
 --- Player mappings.
----@class PlayerMappings
----@field ONE integer First player.
----@field TWO integer Second player.
----@field THREE integer Third player.
----@field FOUR integer Fourth player.
----@field FIVE integer Fifth player.
----@field SIX integer Sixth player.
----@field SEVEN integer Seventh player.
----@field EIGHT integer Eighth player.
+---@enum PlayerMappings
 ---@export
 ---@const
 local PLAYER = {
+
+    --- First player.
     ONE = 0,
+
+    --- Second player.
     TWO = 1,
+
+    --- Third player.
     THREE = 2,
+
+    --- Fourth player.
     FOUR = 3,
+
+    --- Fifth player.
     FIVE = 4,
+
+    --- Sixth player.
     SIX = 5,
+
+    --- Seventh player.
     SEVEN = 6,
+
+    --- Eighth player.
     EIGHT = 7,
+
 }

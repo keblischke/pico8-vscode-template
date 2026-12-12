@@ -1,26 +1,35 @@
---- Font widths.
----@class FontWidths
----@field NORMAL integer 4 pixel character width.
----@field WIDE integer 8 pixel character width.
-
---- Font Heights.
----@class FontHeights
----@field NORMAL integer 6 pixel character height.
----@field TALL integer 12 pixel character height.
-
 --- Font sizes.
----@class FontSizes
----@field WIDTH FontWidths Font widths.
----@field HEIGHT FontHeights Font heights.
+---@enum FontSizes
 ---@export
 ---@const
 local FONT_SIZES = {
+
+    --- Font widths.
+    ---@enum FontWidths
     WIDTH = {
+
+        --- 4 pixel character width.
+        ---@type integer
         NORMAL = 4,
+
+        --- 8 pixel character width.
+        ---@type integer
         WIDE = 8,
+
     },
+
+    --- Font Heights.
+    ---@enum FontHeights
     HEIGHT = {
+
+        --- 6 pixel character height.
+        ---@type integer
         NORMAL = 6,
+
+        --- 12 pixel character height.
+        ---@type integer
         TALL = 12,
+
     },
+
 }

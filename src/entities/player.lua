@@ -2,11 +2,11 @@
 
 --- Player entity.
 ---@class Player
----@field _x integer X position in pixels.
----@field _y integer Y position in pixels.
----@field _sprite integer Player sprite.
----@field _size integer Player sprite size.
----@field _speed integer Movement speed.
+---@field private _x integer X position in pixels.
+---@field private _y integer Y position in pixels.
+---@field private _sprite integer Player sprite.
+---@field private _size integer Player sprite size.
+---@field private _speed integer Movement speed.
 ---@export
 local Player = {}
 Player.__index = Player
