@@ -41,7 +41,7 @@ and author email. It then:
 1. Updates `pyproject.toml` with the project metadata.
 2. Updates the project name in `justfile`.
 3. Creates `build/<project-name>.p8` and points it to the generated Lua file.
-4. Downloads the PICO-8 LuaLS definitions into `vendor/luacats-pico8/`.
+4. Configures LuaLS to load the PICO-8 definitions through its addon manager.
 5. Installs `shrinko8` through uv.
 6. Installs the VS Code Lua and highlight extensions.
 7. Reinitializes Git for the new project.
@@ -78,16 +78,19 @@ To check the cartridge size of the current build:
 just check
 ```
 
-### Updating the Template
+### Updating Dependencies
 
-To update PICO-8 API definitions and Python dependencies:
+To update Python dependencies:
 
 ```sh
 just update
 ```
 
-This pulls the latest `luacats-pico8` repository and upgrades uv dependencies
-while respecting the existing project configuration.
+This upgrades uv dependencies while respecting the existing project
+configuration.
+
+PICO-8 API definitions are managed separately by LuaLS's addon manager. Use
+the addon manager in VS Code to install or update the PICO-8 addon.
 
 ### Cleaning the Workspace
 
@@ -95,9 +98,9 @@ while respecting the existing project configuration.
 just clean
 ```
 
-This removes `.venv`, `build`, `vendor`, and Python cache directories. Run
-`just setup` only when initializing a fresh template copy; running it for an
-existing project is not the supported update workflow.
+This removes `.venv`, `build`, and Python cache directories. Run `just setup`
+only when initializing a fresh template copy; running it for an existing
+project is not the supported update workflow.
 
 VS Code also includes a **Run PICO-8** launch configuration. It executes
 `just run` from the workspace root.
@@ -122,8 +125,6 @@ VS Code also includes a **Run PICO-8** launch configuration. It executes
 ├── util/
 │   ├── build.py                # Resolves includes and prepares Lua source
 │   └── onboarding.sh           # Interactive project setup
-├── vendor/
-│   └── luacats-pico8/          # PICO-8 API definitions for LuaLS
 ├── justfile                    # Project commands
 ├── pyproject.toml              # Python project and dependency metadata
 └── uv.lock                     # Locked Python dependencies
@@ -241,12 +242,17 @@ custom LuaLS plugin.
 
 ### PICO-8 API definitions
 
-[`vendor/luacats-pico8/`](vendor/luacats-pico8/) supplies PICO-8 API,
-graphics, input, audio, map, memory, and system definitions to LuaLS through
-[`.luarc.json`](.luarc.json). This enables completions and type information
-for the PICO-8 Lua environment.
+LuaLS's addon manager supplies PICO-8 API, graphics, input, audio, map, memory,
+and system definitions through the `pico8` addon. The workspace configuration
+in [`.vscode/settings.json`](.vscode/settings.json) enables the addon manager
+and loads the addon library from `${addons}/pico8/module/library`.
+[`.luarc.json`](.luarc.json) references the same library.
 
-LuaLS is configured for PICO-8's LuaJIT-style runtime while disabling runtime
+The `pico8` addon may need to be installed manually. The LuaLS extension's
+auto-enable behavior is still affected by bugs, so use the addon manager in VS
+Code if the PICO-8 definitions are not available automatically.
+
+LuaLS is configured for PICO-8's Lua 5.2 runtime while disabling runtime
 features that are not available in PICO-8. PICO-8-specific symbols such as
 `btn`, `circfill`, and `cls` are therefore recognized as game APIs instead of
 ordinary Lua diagnostics.
@@ -303,5 +309,5 @@ A normal development loop is:
 | `just run`       | Build and immediately run the cartridge in PICO-8           |
 | `just pico`      | Open PICO-8 with `build/` as its root path                  |
 | `just check`     | Report cartridge information and token counts               |
-| `just update`    | Update the PICO-8 LuaLS definitions and Python dependencies |
+| `just update`    | Update Python dependencies                                  |
 | `just clean`     | Remove gitignored files directories                         |
