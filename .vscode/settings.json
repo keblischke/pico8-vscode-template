@@ -4,11 +4,15 @@
         "circfill",
         "cls",
         "ctxt",
+        "endidx",
         "fabiospampinato",
         "luacats",
         "luarc",
+        "mktemp",
         "pico",
+        "pset",
         "shrinko",
+        "srcdefs",
         "sumneko"
     ],
     "files.associations": {

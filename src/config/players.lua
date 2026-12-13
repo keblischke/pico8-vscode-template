@@ -10,6 +10,7 @@
 --- Player configuration values set.
 ---@type table<PlayerConfig>
 ---@export
+---@const
 local PLAYER_CONFIG = {
 
     --- Player one configuration values.

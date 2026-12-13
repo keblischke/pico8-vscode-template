@@ -10,6 +10,7 @@
 --- Text configuration values set.
 ---@type table<TextConfig>
 ---@export
+---@const
 local TEXT_CONFIG = {
 
     {

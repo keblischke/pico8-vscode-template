@@ -189,8 +189,8 @@ local SCREEN = {
 ```
 
 During the build process, [`util/build.py`](util/build.py) flattens these tables into
-individual scalar constants by joining their nested identifiers using underscores
-as separators:
+individual scalar constants by joining their nested identifiers or index
+using underscores as separators:
 
 ```lua
 --[[$const]]
@@ -205,12 +205,29 @@ expressions referencing previously declared constants are also supported.
 The generated constants are marked with Shrinko8's `$const` hint to enable
 compile-time constant inlining.
 
+Before flattening, the build unrolls `for … in all(…)` over constant arrays.
+Each item gets its own copy of the loop body. For table items, use static
+field accesses so the build can resolve them to the corresponding constants.
+
+```lua
+---@const
+local STARTS = {
+    { X = 16, Y = 32 },
+    { X = 48, Y = 32 },
+}
+
+for start in all(STARTS) do
+    pset(start.X, start.Y, 7)
+end
+```
+
 **!! WARNING !!**
 The following operations are unsupported and may result in incorrect
 or unexpected behavior:
 
 - Accessing constant tables using dynamic indices.
-- Passing constant tables or nested tables as arguments.
+- Passing constant tables or nested tables as arguments outside an unrolled
+  `all()` loop header.
 - Declaring identifiers that collide with generated constant names.
 - Modifying constant table fields after their declaration.
 - Shadowing constant table identifiers.

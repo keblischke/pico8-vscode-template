@@ -19,6 +19,22 @@ PROTECTED_PATTERN: re.Pattern[str] = re.compile(
     re.DOTALL,
 )
 
+IDENTIFIER: str = r"[^\W\d]\w*"
+NUMERIC_KEY: str = r"\[\s*(-?[0-9]+)\s*\]"
+FIELD_PATTERN: re.Pattern[str] = re.compile(
+    rf"(?:({IDENTIFIER})|{NUMERIC_KEY})\s*=(?!=)\s*(.+)",
+    re.DOTALL,
+)
+PATH_COMPONENT_PATTERN: re.Pattern[str] = re.compile(rf"({IDENTIFIER})|{NUMERIC_KEY}")
+REFERENCE_PATTERN: re.Pattern[str] = re.compile(
+    PROTECTED_PATTERN.pattern
+    + rf"|(?P<reference>(?<![\w.:]){IDENTIFIER}"
+    + rf"(?:\s*(?:\.\s*{IDENTIFIER}|{NUMERIC_KEY}))+)",
+    re.DOTALL,
+)
+
+ConstantPath = tuple[str | int, ...]
+
 
 def _strip_table_comments(source: str) -> str:
     """Replaces Lua doc comments with whitespace while preserving strings and line breaks."""
@@ -91,67 +107,61 @@ def _split_fields(source: str) -> list[str]:
     return fields
 
 
-def _flatten_table(source: str, prefix: str) -> dict[str, str]:
-    """Recursively flattens named table fields."""
-    constants: dict[str, str] = {}
+def _flatten_table(source: str, prefix: ConstantPath) -> dict[ConstantPath, str]:
+    """Recursively flattens named, indexed, and positional table fields."""
+    fields: dict[str | int, str] = {}
+    next_index: int = 1
 
     for field in _split_fields(source):
         if not field:
             continue
 
-        match: re.Match[str] = re.fullmatch(
-            pattern=r"(\w+)\s*=\s*(.+)",
-            string=field,
-            flags=re.DOTALL,
-        )
-        if not match:
+        match = FIELD_PATTERN.fullmatch(field)
+        if match:
+            name, index, value = match.groups()
+            key = int(index) if index is not None else name
+            fields[key] = value.strip()
+        elif field.startswith("--") or (
+            field.startswith("[") and not PROTECTED_PATTERN.match(field)
+        ):
             raise ValueError(f"Invalid constant field: {field}")
-
-        name: str = f"{prefix}.{match.group(1)}"
-        value: str = match.group(2).strip()
-
-        if value.startswith("{"):
-            constants.update(_flatten_table(source=value[1:-1], prefix=name))
         else:
-            constants[name] = value
+            fields[next_index] = field
+            next_index += 1
+
+    constants: dict[ConstantPath, str] = {}
+    for key, value in fields.items():
+        path: ConstantPath = (*prefix, key)
+        if value.startswith("{"):
+            constants.update(_flatten_table(source=value[1:-1], prefix=path))
+        else:
+            constants[path] = value
 
     return constants
 
 
-def _replace_references(source: str, constants: dict[str, str]) -> str:
+def _replace_references(source: str, constants: dict[ConstantPath, str]) -> str:
     """Replaces constant references outside strings and comments."""
     if not constants:
         return source
-
-    references: str = "|".join(
-        re.escape(name)
-        for name in sorted(
-            constants,
-            key=len,
-            reverse=True,
-        )
-    )
-
-    pattern: re.Pattern[str] = re.compile(
-        pattern=(
-            PROTECTED_PATTERN.pattern + rf"|(?P<reference>(?<![\w.:])(?:{references})(?![\w.]))"
-        ),
-        flags=re.DOTALL,
-    )
 
     def _replace(match: re.Match[str]) -> str:
         reference: str | None = match.group("reference")
         if reference is None:
             return match.group()
 
-        return constants[reference]
+        path: ConstantPath = tuple(
+            name if name else int(index)
+            for name, index in PATH_COMPONENT_PATTERN.findall(reference)
+        )
+        return constants.get(path, reference)
 
-    return pattern.sub(_replace, source)
+    return REFERENCE_PATTERN.sub(_replace, source)
 
 
 def flatten_constants(source: str) -> str:
     """Flattens constant tables and rewrites subsequent references."""
-    constants: dict[str, str] = {}
+    constants: dict[ConstantPath, str] = {}
     result: list[str] = []
     position: int = 0
 
@@ -165,19 +175,21 @@ def flatten_constants(source: str) -> str:
         start: int = match.end() - 1
         end: int = _find_table_end(source, start)
 
-        fields: dict[str, str] = _flatten_table(
+        fields: dict[ConstantPath, str] = _flatten_table(
             source=_strip_table_comments(source[start + 1:end]),
-            prefix=name,
+            prefix=(name,),
         )
 
         declarations: list[str] = []
+        flat_names: dict[ConstantPath, str] = {}
 
         for path, value in fields.items():
-            flat_name: str = path.replace(".", "_")
+            flat_name: str = "_".join(str(key).replace("-", "neg") for key in path)
+            flat_names[path] = flat_name
             value: str = _replace_references(value, constants)
             declarations.append(f"--[[$const]]\nlocal {flat_name} = {value}")
 
-        constants.update({path: path.replace(".", "_") for path in fields})
+        constants.update(flat_names)
 
         result.append("\n".join(declarations))
         position = end + 1
