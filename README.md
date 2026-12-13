@@ -137,8 +137,11 @@ Git ignores the local build and dependency directories.
 
 ## Source layout and includes
 
-The game starts in [`src/main.lua`](src/main.lua). Use `#include` to split Lua
-source across files.
+The build requires [`src/main.lua`](src/main.lua) as the entry point. All other
+files in `src/` are optional and serve as a starting template. You can replace or
+remove them once you update any `#include` directives and code that reference them.
+
+Use `#include` to split Lua source across files.
 
 ```text
 #include ./constants/screen.lua
