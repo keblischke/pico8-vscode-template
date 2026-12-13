@@ -80,7 +80,7 @@ setup:
     @echo ''
     @echo 'Installing VS Code extensions...'
     @code --install-extension sumneko.lua
-    @code --install-extension fabiospampinato.vscode-highlight
+    @code --install-extension Gruntfuggly.todo-tree
 
     @echo ''
     @echo 'Initializing the Git repository...'

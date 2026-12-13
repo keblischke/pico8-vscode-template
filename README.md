@@ -38,7 +38,7 @@ Setup uses these details to configure a fresh copy of the template.
 2. Sets `name` in `justfile` to the artifact title.
 3. Writes `cartridge/cartridge.ini` and creates `build/<artifact-title>.p8`.
 4. Installs the `shrinko` package through uv.
-5. Installs the Lua and Highlight extensions for VS Code.
+5. Installs the Lua and Todo Tree extensions for VS Code.
 6. Reinitializes Git.
 7. Runs `just build`.
 8. Writes `.setup_complete` to prevent accidental reruns.
@@ -293,7 +293,8 @@ and PICO-8 `.p8` cartridges. It converts `#include` directives to
 Lua-compatible placeholders and resolves `---@export` declarations across
 modules. It preserves source positions for diagnostics and navigation.
 
-The workspace also highlights `#include` in Lua and `.p8` files.
+Todo Tree highlights `#include` directives in Lua and `.p8` files in gray and
+hides them from its tree view.
 
 ### Cartridge build
 
