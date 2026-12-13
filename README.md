@@ -109,6 +109,8 @@ VS Code also includes a **Run PICO-8** launch configuration. It executes
 
 ```text
 .
+├── .github/
+│   └── dependabot.yml           # Dependency update configuration
 ├── .vscode/
 │   ├── lua/
 │   │   ├── plugin.lua          # LuaLS PICO-8 source transformations
@@ -116,15 +118,29 @@ VS Code also includes a **Run PICO-8** launch configuration. It executes
 │   ├── extensions.json         # Recommended VS Code extensions
 │   ├── launch.json             # Build-and-run launch configuration
 │   └── settings.json           # LuaLS, highlighting, and editor settings
+├── .venv/                      # Generated local Python environment
 ├── build/
-│   └── <project-name>.p8       # PICO-8 cartridge assembly template
+│   ├── template.p8             # Generated PICO-8 cartridge source
+│   └── template.p8.png         # Generated runnable cartridge
+├── cartridge/
+│   ├── cartridge.ini           # Cartridge title, subtitle, and label path
+│   └── cartridge.png           # 128 × 128 cartridge label image
 ├── src/
-│   ├── main.lua                # Entry point and PICO-8 lifecycle hooks
-│   ├── entities/               # Game objects and reusable behavior
-│   └── values/                 # Constants, configuration, and globals
+│   ├── config/                 # Project configuration
+│   ├── constants/              # Shared immutable values
+│   ├── entities/               # Game objects and their behavior
+│   ├── managers/               # Cross-cutting game systems
+│   └── main.lua                # Entry point and PICO-8 lifecycle hooks
 ├── util/
 │   ├── build.py                # Resolves includes and prepares Lua source
-│   └── onboarding.sh           # Interactive project setup
+│   ├── onboarding.sh           # Interactive project setup
+│   ├── postprocess/            # Cartridge postprocessing
+│   └── preprocess/             # Source preprocessing
+├── .gitignore                  # Git ignore rules
+├── .luarc.json                 # LuaLS workspace configuration
+├── .python-version             # Supported Python version
+├── LICENSE.md                  # Project license
+├── README.md                   # Project documentation
 ├── justfile                    # Project commands
 ├── pyproject.toml              # Python project and dependency metadata
 └── uv.lock                     # Locked Python dependencies
@@ -139,7 +155,7 @@ The game starts in [`src/main.lua`](src/main.lua). PICO-8's Lua source can be
 split across files with directives:
 
 ```text
-#include ./values/constants.lua
+#include ./constants/screen.lua
 #include ./entities/player.lua
 ```
 
@@ -204,9 +220,10 @@ or unexpected behavior:
 ### Cartridge Customization
 
 The cartridge's title, subtitle and label image can be customized through
-[`cartridge/cartridge.conf`](cartridge/cartridge.conf):
+[`cartridge/cartridge.ini`](cartridge/cartridge.ini):
 
 ```ini
+[cartridge]
 title = PICO-8 VS Code Template
 subtitle = by keblischke
 image = ./cartridge/cartridge.png
