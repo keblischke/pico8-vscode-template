@@ -301,30 +301,51 @@ other PICO-8 cartridge.
 
 ## Troubleshooting
 
-- **`just`, `uv`, or `pico8` is not found.** Make sure the executable is on
-  `PATH` in the terminal running the command. If the error occurs in VS Code,
-  check `PATH` in its integrated terminal and open the folder containing
-  `justfile` as the workspace root.
-- **`Setup already completed.`** Use `just build` or `just run` for an existing
-  project. The setup recipe is for fresh copies and reinitializes Git.
-- **uv reports `Could not acquire lock` on a read-only filesystem.** If the
-  error points to the uv cache, use a writable cache directory. On Linux, run
-  `UV_CACHE_DIR="$(mktemp -d)" just build` for a temporary cache.
-- **The build cannot open `build/<artifact-title>.p8`.** Check that the filename
-  matches `name` in `justfile`. If `just clean` removed the source cartridge,
-  restore it from a backup to recover its sprites, maps, sounds, and music.
-- **The build reports a missing file or a `Circular include` error.** Check
-  that each `#include` path is relative to the file that contains it. For a
+- **`just`, `uv`, or `pico8` is not found.**
+
+  Make sure the executable is on `PATH` in the terminal running the command.
+  If the error occurs in VS Code, check `PATH` in its integrated terminal and open
+  the folder containing `justfile` as the workspace root.
+
+- **`Setup already completed.`**
+
+  Use `just build` or `just run` for an existing project. The setup recipe
+  is for fresh copies and reinitializes Git. If you want to repeat the setup,
+  remove the `.setup_complete` file and run `just clean`.
+
+- **uv reports `Could not acquire lock` on a read-only filesystem.**
+
+  If the error points to the uv cache, use a writable cache directory.
+  On Linux, run `UV_CACHE_DIR="$(mktemp -d)" just build` for a temporary cache.
+
+- **The build cannot open `build/<artifact-title>.p8`.**
+
+  Check that the filename matches `name` in `justfile`. If `just clean`
+  removed the source cartridge, restore it from a backup to recover its
+  sprites, maps, sounds, and music.
+
+- **The build reports a missing file or a `Circular include` error.**
+
+  Check that each `#include` path is relative to the file that contains it. For a
   circular include, follow the paths in the error and remove the directive
   that points back to an earlier file in the chain.
-- **The preprocessor reports `Invalid constant field`.** Check the field syntax.
-  If the error starts with a regular Lua comment, move it above `---@const`
-  and rebuild.
-- **The build cannot load cartridge metadata or the label.** Check that
-  [`cartridge/cartridge.ini`](cartridge/cartridge.ini) has a `[cartridge]`
+
+- **The preprocessor reports `Invalid constant field`.**
+
+  Check the field syntax. If the error starts with a regular Lua comment,
+  move it above `---@const` and rebuild.
+
+- **The build cannot load cartridge metadata or the label.**
+
+  Check that [`cartridge/cartridge.ini`](cartridge/cartridge.ini) has a `[cartridge]`
   section with `title`, `subtitle`, and `image` keys. Set `image` to a
   128 × 128 PNG using a path relative to the project root.
-- **LuaLS flags PICO-8 functions such as `btn` or `cls` as undefined.** Open the
-  LuaLS addon manager in VS Code and install and enable the `pico8` addon manually.
-- **`just check` fails because the `.p8.png` is missing.** Run `just build`
-  first. The check reads the generated cartridge.
+
+- **LuaLS flags PICO-8 functions such as `btn` or `cls` as undefined.**
+
+  Open the LuaLS addon manager in VS Code and install and enable the `pico8`
+  addon manually.
+
+- **`just check` fails because the `.p8.png` is missing.**
+
+  Run `just build` first. The check reads the generated cartridge.
