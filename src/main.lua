@@ -12,13 +12,13 @@
 #include ./config/player.lua
 #include ./config/texts.lua
 
-#include ./globals/controller.lua
+#include ./managers/controller.lua
 
 #include ./entities/player.lua
 #include ./entities/text.lua
 
 function _init()
-    controller = Controller.init(PLAYER.ONE)
+    input = InputManager.init(PLAYER.ONE)
 
     player = Player.init(
         PLAYER_CONFIG.START_X,
@@ -57,16 +57,16 @@ function _init()
 end
 
 function _update()
-    controller:update()
+    input:update()
 
     player:update(
-        controller.leftIsPressed,
-        controller.rightIsPressed,
-        controller.upIsPressed,
-        controller.downIsPressed
+        input.leftIsPressed,
+        input.rightIsPressed,
+        input.upIsPressed,
+        input.downIsPressed
     )
 
-    if controller.oJustPressed then
+    if input.oJustPressed then
         sfx(SOUND.BLIP)
     end
 end

@@ -1,5 +1,5 @@
---- Global controller entity.
----@class Controller
+--- Global input manager.
+---@class InputManager
 ---@field private _player PlayerMappings The player to control.
 ---@field leftJustPressed boolean Whether left was just pressed.
 ---@field leftIsPressed boolean Whether left is currently pressed.
@@ -14,14 +14,14 @@
 ---@field xJustPressed boolean Whether X was just pressed.
 ---@field xIsPressed boolean Whether X is currently pressed.
 ---@export
-local Controller = {}
-Controller.__index = Controller
+local InputManager = {}
+InputManager.__index = InputManager
 
---- Initialize a new controller.
+--- Initialize a new input manager.
 ---@param player PlayerMappings The player to control.
----@return Controller controller The initialized controller.
-function Controller.init(player)
-    local self = setmetatable({}, Controller)
+---@return InputManager input The initialized input manager.
+function InputManager.init(player)
+    local self = setmetatable({}, InputManager)
 
     self._player = player
 
@@ -42,7 +42,7 @@ function Controller.init(player)
 end
 
 --- Update the state of the controller.
-function Controller:update()
+function InputManager:update()
     self.leftIsPressed = btn(BUTTON.LEFT, self._player) --[[@as boolean]]
     self.leftJustPressed = btnp(BUTTON.LEFT, self._player)
 
