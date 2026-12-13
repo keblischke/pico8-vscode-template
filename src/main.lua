@@ -1,18 +1,18 @@
 --- Game entry point.
 
-#include ./values/constants/screen.lua
-#include ./values/constants/buttons.lua
-#include ./values/constants/players.lua
-#include ./values/constants/colors.lua
-#include ./values/constants/sprites.lua
-#include ./values/constants/fonts.lua
-#include ./values/constants/sounds.lua
+#include ./constants/screen.lua
+#include ./constants/buttons.lua
+#include ./constants/players.lua
+#include ./constants/colors.lua
+#include ./constants/sprites.lua
+#include ./constants/fonts.lua
+#include ./constants/sounds.lua
 
-#include ./values/config/game.lua
-#include ./values/config/player.lua
-#include ./values/config/texts.lua
+#include ./config/game.lua
+#include ./config/player.lua
+#include ./config/texts.lua
 
-#include ./values/globals/controller.lua
+#include ./globals/controller.lua
 
 #include ./entities/player.lua
 #include ./entities/text.lua
