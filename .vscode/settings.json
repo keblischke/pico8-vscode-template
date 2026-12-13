@@ -13,7 +13,8 @@
         "pset",
         "shrinko",
         "srcdefs",
-        "sumneko"
+        "sumneko",
+        "unminified"
     ],
     "files.associations": {
         "*.lua": "lua"

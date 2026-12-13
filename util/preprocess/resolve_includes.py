@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 from pathlib import Path
 import re
 
@@ -31,3 +32,14 @@ def resolve_includes(
         )
 
     return INCLUDE_PATTERN.sub(_replace, source)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description="Resolve PICO-8 include directives into a Lua file.")
+    parser.add_argument("entry", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+
+    source = resolve_includes(path=args.entry)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(source, encoding="utf-8")

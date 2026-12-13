@@ -47,17 +47,36 @@ Remove `.setup_complete` to rerun setup.
 
 ### 3. Build and run
 
-Build and run the cartridge in PICO-8 using the build directory as the root.
+Build and run the selected cartridge in PICO-8 using the build directory as
+the root. Balanced is the default.
 
 ```sh
 just run
+just run --profile debug
 ```
 
-Build the cartridge on its own.
+Use `just build` for Balanced or add one of these options to select a profile.
 
-```sh
-just build
-```
+| Profile    | Option                 | Cartridge                                |
+| ---------- | ---------------------- | ---------------------------------------- |
+| Debug      | `--debug`              | `build/debug/<name>.p8.png`              |
+| Balanced   | `--profile balanced`   | `build/release/balanced/<name>.p8.png`   |
+| Token      | `--profile token`      | `build/release/token/<name>.p8.png`      |
+| Compressed | `--profile compressed` | `build/release/compressed/<name>.p8.png` |
+
+`--profile debug` is equivalent to `--debug`. Both also write
+`build/debug/<name>.lua`.
+
+Run `just build --all` to generate the Debug cartridge and all three release
+cartridges in one command. The build options require Just 1.46.0 or later.
+
+Debug resolves `#include` directives and combines the Lua source with the assets
+from `build/<name>.p8`. The PNG uses the configured title, subtitle, and label.
+The Debug cartridge preserves comments, formatting, and constant tables.
+
+The three release profiles use safe minification. Token optimized prioritizes
+token count, while Compression optimized prioritizes the compressed size of
+the Lua code inside the cartridge.
 
 Open PICO-8 with the build directory as its root.
 
@@ -69,7 +88,11 @@ just pico
 
 ```sh
 just check
+just check --profile debug
 ```
+
+`just check` reads the Balanced cartridge by default. Use `--profile` to
+check any of the four cartridges.
 
 ### Update dependencies
 
@@ -87,10 +110,11 @@ Use the LuaLS addon manager in VS Code to install or update the PICO-8 addon.
 just clean
 ```
 
-This removes `.venv`, `build`, and Python cache directories. Use `just setup`
-only for a fresh template copy.
+This removes `.venv`, the Debug and Release outputs, and Python bytecode caches.
+The editable `build/<name>.p8` cartridge is preserved.
 
-In VS Code, choose **Run PICO-8** to execute `just run` from the workspace root.
+In VS Code, choose **Run PICO-8 (Balanced)** or the launch entry for another
+profile. Each entry runs `just run --profile` from the workspace root.
 
 ## Project structure
 
@@ -100,15 +124,19 @@ In VS Code, choose **Run PICO-8** to execute `just run` from the workspace root.
 │   └── dependabot.yml          # Dependency update configuration
 ├── .vscode/
 │   ├── lua/
-│   │   ├── plugin.lua         # LuaLS PICO-8 source transformations
-│   │   └── types/logger.lua   # LuaLS plugin logging types
+│   │   ├── plugin.lua          # LuaLS PICO-8 source transformations
+│   │   └── types/logger.lua    # LuaLS plugin logging types
 │   ├── extensions.json         # Recommended VS Code extensions
 │   ├── launch.json             # Build-and-run launch configuration
 │   └── settings.json           # LuaLS, highlighting, and editor settings
 ├── .venv/                      # Generated local Python environment
 ├── build/
-│   ├── template.p8             # Generated PICO-8 cartridge source
-│   └── template.p8.png         # Generated runnable cartridge
+│   ├── template.p8             # Editable PICO-8 cartridge input
+│   ├── debug/                  # unminified PICO-8 cartridge
+│   └── release/                # minified PICO-8 cartridges
+│       ├── balanced/
+│       ├── compressed/
+│       └── token/
 ├── cartridge/
 │   ├── cartridge.ini           # Cartridge title, subtitle, and label path
 │   └── cartridge.png           # 128 × 128 cartridge label image
@@ -289,15 +317,17 @@ other PICO-8 cartridge.
 
 ## All commands
 
-| Command          | Description                                        |
-| ---------------- | -------------------------------------------------- |
-| `just setup`     | Set up a fresh copy of the template.               |
-| `just build`     | Resolve includes and build a minified cartridge.   |
-| `just run`       | Build and immediately run the cartridge in PICO-8. |
-| `just pico`      | Open PICO-8 with `build/` as its root path.        |
-| `just check`     | Report cartridge information and token counts.     |
-| `just update`    | Update Python dependencies.                        |
-| `just clean`     | Remove `.venv`, `build`, and Python caches.        |
+| Command                            | Description                                   |
+| ---------------------------------- | --------------------------------------------- |
+| `just setup`                       | Set up a fresh copy of the template.          |
+| `just build [--profile <profile>]` | Build a profile. Defaults to Balanced.        |
+| `just build --debug`               | Build the unminified Debug cartridge.         |
+| `just build --all`                 | Build all four profiles.                      |
+| `just run [--profile <profile>]`   | Build and run a profile in PICO-8.            |
+| `just pico`                        | Open PICO-8 with `build/` as its root.        |
+| `just check [--profile <profile>]` | Report cartridge size for a profile.          |
+| `just update`                      | Update Python dependencies.                   |
+| `just clean`                       | Remove outputs, `.venv`, and bytecode caches. |
 
 ## Troubleshooting
 
@@ -315,14 +345,14 @@ other PICO-8 cartridge.
 
 - **uv reports `Could not acquire lock` on a read-only filesystem.**
 
-  If the error points to the uv cache, use a writable cache directory.
-  On Linux, run `UV_CACHE_DIR="$(mktemp -d)" just build` for a temporary cache.
+  The Just recipes use `.cache/uv` by default. If you set `UV_CACHE_DIR`,
+  make sure it points to a writable cache directory.
 
 - **The build cannot open `build/<artifact-title>.p8`.**
 
-  Check that the filename matches `name` in `justfile`. If `just clean`
-  removed the source cartridge, restore it from a backup to recover its
-  sprites, maps, sounds, and music.
+  Check that the filename matches `name` in `justfile`. If the source cartridge
+  is missing, restore it from a backup to recover its sprites, maps, sounds, and
+  music.
 
 - **The build reports a missing file or a `Circular include` error.**
 
@@ -348,4 +378,5 @@ other PICO-8 cartridge.
 
 - **`just check` fails because the `.p8.png` is missing.**
 
-  Run `just build` first. The check reads the generated cartridge.
+  Build the same profile first. For example, run `just build --profile token`
+  before `just check --profile token`.

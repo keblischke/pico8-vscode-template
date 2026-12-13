@@ -2,10 +2,31 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Run PICO-8",
+            "name": "Run PICO-8 (Balanced)",
             "type": "node-terminal",
             "request": "launch",
-            "command": "exec just run",
+            "command": "exec just run --profile balanced",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run PICO-8 (Debug)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "exec just run --profile debug",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run PICO-8 (Token)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "exec just run --profile token",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Run PICO-8 (Compressed)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "exec just run --profile compressed",
             "cwd": "${workspaceFolder}"
         }
     ]
