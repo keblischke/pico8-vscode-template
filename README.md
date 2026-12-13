@@ -36,7 +36,8 @@ Setup uses these details to configure a fresh copy of the template.
 
 1. Writes the project metadata to `pyproject.toml`.
 2. Sets `name` in `justfile` to the artifact title.
-3. Writes `cartridge/cartridge.ini` and creates `build/<artifact-title>.p8`.
+3. Writes `cartridge/cartridge.ini` and renames the existing source cartridge
+   (initially `build/template.p8`) to `build/<artifact-title>.p8` if the name changes.
 4. Installs the `shrinko` package through uv.
 5. Installs the Lua and Todo Tree extensions for VS Code.
 6. Reinitializes Git.

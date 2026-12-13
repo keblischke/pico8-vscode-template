@@ -36,7 +36,8 @@ temp/
 *.old
 
 # Build artifacts
-build/
+build/debug/
+build/release
 dist/
 out/
 target/

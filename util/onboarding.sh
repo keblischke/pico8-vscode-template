@@ -30,6 +30,23 @@ if [[ ! "$artifact_title" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
     exit 1
 fi
 
+current_name=$(sed -n 's/^name := "\([a-z0-9-][a-z0-9-]*\)"$/\1/p' justfile)
+source_cartridge="./build/$current_name.p8"
+target_cartridge="./build/$artifact_title.p8"
+
+if [[ -z "$current_name" || ! -f "$source_cartridge" ]]; then
+    echo "Cannot find the source cartridge for the name in justfile: $source_cartridge" >&2
+    exit 1
+fi
+
+if [[ "$source_cartridge" != "$target_cartridge" ]]; then
+    if [[ -e "$target_cartridge" || -L "$target_cartridge" ]]; then
+        echo "Cartridge already exists: $target_cartridge" >&2
+        exit 1
+    fi
+    mv -T -- "$source_cartridge" "$target_cartridge"
+fi
+
 sed -i "s/^name = .*/name = \"$artifact_title\"/" pyproject.toml
 sed -i "s/^name := .*/name := \"$artifact_title\"/" justfile
 
@@ -67,28 +84,6 @@ cat > "./cartridge/cartridge.ini" <<EOF
 title = $project_title
 subtitle = $subtitle
 image = ./cartridge/cartridge.png
-EOF
-
-# Create the initial cartridge.
-mkdir -p build/
-
-cat > "./build/$artifact_title.p8" <<EOF
-pico-8 cartridge // http://www.pico-8.com
-version 43
-
-__lua__
-
-__gfx__
-00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-00700700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-00077000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-00077000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-00700700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-
-__sfx__
-0001000017050180501a0501b0501d0501d0701e0701e0701f0501f0501f0501f05012150121501215011150101500f1500e1500d1500c1500b1500b1502105020050200501f0501e0501e0501c0501b05019050
-
 EOF
 
 echo ''
