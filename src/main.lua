@@ -9,74 +9,27 @@
 #include ./constants/sounds.lua
 
 #include ./config/game.lua
-#include ./config/player.lua
+#include ./config/players.lua
 #include ./config/texts.lua
-
-#include ./managers/controller.lua
 
 #include ./entities/player.lua
 #include ./entities/text.lua
 
+#include ./managers/input.lua
+#include ./managers/entities.lua
+
 function _init()
-    input = InputManager.init(PLAYER.ONE)
-
-    player = Player.init(
-        PLAYER_CONFIG.START_X,
-        PLAYER_CONFIG.START_Y,
-        PLAYER_CONFIG.SPRITE,
-        PLAYER_CONFIG.SIZE,
-        PLAYER_CONFIG.SPEED
-    )
-
-    welcome = Text.init(
-        TEXT_CONFIG.WELCOME.CONTENT,
-        TEXT_CONFIG.WELCOME.X,
-        TEXT_CONFIG.WELCOME.Y,
-        TEXT_CONFIG.WELCOME.COLOR,
-        TEXT_CONFIG.WELCOME.IS_WIDE,
-        TEXT_CONFIG.WELCOME.IS_TALL
-    )
-
-    moveTutorial = Text.init(
-        TEXT_CONFIG.MOVE_TUTORIAL.CONTENT,
-        TEXT_CONFIG.MOVE_TUTORIAL.X,
-        TEXT_CONFIG.MOVE_TUTORIAL.Y,
-        TEXT_CONFIG.MOVE_TUTORIAL.COLOR,
-        TEXT_CONFIG.MOVE_TUTORIAL.IS_WIDE,
-        TEXT_CONFIG.MOVE_TUTORIAL.IS_TALL
-    )
-
-    soundTutorial = Text.init(
-        TEXT_CONFIG.SOUND_TUTORIAL.CONTENT,
-        TEXT_CONFIG.SOUND_TUTORIAL.X,
-        TEXT_CONFIG.SOUND_TUTORIAL.Y,
-        TEXT_CONFIG.SOUND_TUTORIAL.COLOR,
-        TEXT_CONFIG.SOUND_TUTORIAL.IS_WIDE,
-        TEXT_CONFIG.SOUND_TUTORIAL.IS_TALL
-    )
+    input = InputManager.init()
+    entities = EntityManager.init()
 end
 
 function _update()
     input:update()
-
-    player:update(
-        input.leftIsPressed,
-        input.rightIsPressed,
-        input.upIsPressed,
-        input.downIsPressed
-    )
-
-    if input.oJustPressed then
-        sfx(SOUND.BLIP)
-    end
+    entities:update()
 end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
 
-    welcome:draw()
-    moveTutorial:draw()
-    soundTutorial:draw()
-
-    player:draw()
+    entities:draw()
 end

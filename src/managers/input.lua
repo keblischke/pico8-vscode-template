@@ -1,6 +1,6 @@
 --- Global input manager.
 ---@class InputManager
----@field private _player PlayerMappings The player to control.
+---@field private _players table<PlayerMappings> The players to control.
 ---@field leftJustPressed boolean Whether left was just pressed.
 ---@field leftIsPressed boolean Whether left is currently pressed.
 ---@field rightJustPressed boolean Whether right was just pressed.
@@ -18,12 +18,14 @@ local InputManager = {}
 InputManager.__index = InputManager
 
 --- Initialize a new input manager.
----@param player PlayerMappings The player to control.
 ---@return InputManager input The initialized input manager.
-function InputManager.init(player)
+function InputManager.init()
     local self = setmetatable({}, InputManager)
 
-    self._player = player
+    self._players = {}
+    for config in all(PLAYER_CONFIG) do
+        add(self._players, config.MAPPING)
+    end
 
     self.leftJustPressed = false
     self.leftIsPressed = false
@@ -43,21 +45,23 @@ end
 
 --- Update the state of the controller.
 function InputManager:update()
-    self.leftIsPressed = btn(BUTTON.LEFT, self._player) --[[@as boolean]]
-    self.leftJustPressed = btnp(BUTTON.LEFT, self._player)
+    for player in all(self._players) do
+        self.leftIsPressed = btn(BUTTON.LEFT, player) --[[@as boolean]]
+        self.leftJustPressed = btnp(BUTTON.LEFT, player)
 
-    self.rightIsPressed = btn(BUTTON.RIGHT, self._player) --[[@as boolean]]
-    self.rightJustPressed = btnp(BUTTON.RIGHT, self._player)
+        self.rightIsPressed = btn(BUTTON.RIGHT, player) --[[@as boolean]]
+        self.rightJustPressed = btnp(BUTTON.RIGHT, player)
 
-    self.upIsPressed = btn(BUTTON.UP, self._player) --[[@as boolean]]
-    self.upJustPressed = btnp(BUTTON.UP, self._player)
+        self.upIsPressed = btn(BUTTON.UP, player) --[[@as boolean]]
+        self.upJustPressed = btnp(BUTTON.UP, player)
 
-    self.downIsPressed = btn(BUTTON.DOWN, self._player) --[[@as boolean]]
-    self.downJustPressed = btnp(BUTTON.DOWN, self._player)
+        self.downIsPressed = btn(BUTTON.DOWN, player) --[[@as boolean]]
+        self.downJustPressed = btnp(BUTTON.DOWN, player)
 
-    self.oIsPressed = btn(BUTTON.O, self._player) --[[@as boolean]]
-    self.oJustPressed = btnp(BUTTON.O, self._player)
+        self.oIsPressed = btn(BUTTON.O, player) --[[@as boolean]]
+        self.oJustPressed = btnp(BUTTON.O, player)
 
-    self.xIsPressed = btn(BUTTON.X, self._player) --[[@as boolean]]
-    self.xJustPressed = btnp(BUTTON.X, self._player)
+        self.xIsPressed = btn(BUTTON.X, player) --[[@as boolean]]
+        self.xJustPressed = btnp(BUTTON.X, player)
+    end
 end

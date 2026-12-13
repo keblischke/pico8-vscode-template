@@ -2,6 +2,7 @@
 
 --- Player entity.
 ---@class Player
+---@field private _mapping PlayerMappings Internal plyer mapping.
 ---@field private _x integer X position in pixels.
 ---@field private _y integer Y position in pixels.
 ---@field private _sprite integer Player sprite.
@@ -12,20 +13,22 @@ local Player = {}
 Player.__index = Player
 
 --- Initialize a new player.
+---@param mapping PlayerMappings Internal plyer mapping.
 ---@param x integer Starting X position in pixels.
 ---@param y integer Starting Y position in pixels.
 ---@param sprite integer Player sprite.
 ---@param size integer Player sprite size.
 ---@param speed integer Movement speed.
 --- @return Player player The initialized player.
-function Player.init(x, y, sprite, size, speed)
+function Player.init(mapping, x, y, sprite, size, speed)
     local self = setmetatable({}, Player)
 
+    self._mapping = mapping
     self._x = x
     self._y = y
     self._sprite = sprite
     self._size = size
-    self._speed = speed or 1
+    self._speed = speed
 
     return self
 end
@@ -35,7 +38,8 @@ end
 ---@param movesRight boolean Whether to move right.
 ---@param movesUp boolean Whether to move up.
 ---@param movesDown boolean Whether to move down.
-function Player:update(movesLeft, movesRight, movesUp, movesDown)
+---@param playsSound boolean Whether to play sound.
+function Player:update(movesLeft, movesRight, movesUp, movesDown, playsSound)
     if movesLeft then
         self._x -= self._speed
     elseif movesRight then
@@ -46,6 +50,10 @@ function Player:update(movesLeft, movesRight, movesUp, movesDown)
         self._y -= self._speed
     elseif movesDown then
         self._y += self._speed
+    end
+
+    if playsSound then
+        sfx(SOUND.BLIP)
     end
 end
 
