@@ -12,8 +12,6 @@
 #include ./values/config/player.lua
 #include ./values/config/texts.lua
 
-#include ./values/settings.lua
-
 #include ./values/globals/controller.lua
 
 #include ./entities/player.lua
