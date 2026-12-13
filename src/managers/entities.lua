@@ -1,13 +1,13 @@
 --- Global entity manager.
 ---@class EntityManager
----@field private _players table<integer, Player> The managed player entities.
----@field private _texts table<integer, Text> The managed text entities.
+---@field private _players table<Player> Managed player entities.
+---@field private _texts table<Text> Managed text entities.
 ---@export
 local EntityManager = {}
 EntityManager.__index = EntityManager
 
---- Initialize a new entity manager.
----@return EntityManager entities The initialized entity manager.
+--- Create an entity manager.
+---@return EntityManager entities The new entity manager.
 function EntityManager.init()
     local self = setmetatable({}, EntityManager)
 

@@ -3,12 +3,12 @@
 from configparser import ConfigParser
 from pathlib import Path
 
-from pico_cart import Cart, CartFormat, read_cart
-from pico_defs import to_p8str
+from pico_cart import Cart, CartFormat, read_cart # type: ignore
+from pico_defs import to_p8str # type: ignore
 
 
 def set_cartridge_data(cart: Cart, root: Path) -> None:
-    """Sets the cartridge title, subtitle and label image."""
+    """Sets the cartridge title, subtitle, and label image."""
     config_path: Path = root / "cartridge/cartridge.ini"
 
     config: ConfigParser = ConfigParser(interpolation=None)

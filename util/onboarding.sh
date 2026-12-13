@@ -4,7 +4,7 @@ set -euo pipefail
 
 echo ''
 echo 'Welcome to the PICO-8 project template!'
-echo 'Please enter the following onboarding information to start the setup.'
+echo 'Enter your project details.'
 echo ''
 
 read -r -p "Project title: " project_title
@@ -26,7 +26,7 @@ if [[ -z "$artifact_title" ]]; then
 fi
 
 if [[ ! "$artifact_title" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
-    echo "Artifact title must contain only lowercase letters, numbers and hyphens." >&2
+    echo "Use lowercase letters and digits in the artifact title. Separate groups with a single hyphen." >&2
     exit 1
 fi
 
@@ -92,5 +92,5 @@ __sfx__
 EOF
 
 echo ''
-echo 'Project configuration updated!'
+echo 'Project configuration updated.'
 echo ''

@@ -70,7 +70,7 @@ def _breaks_loop(node: Node) -> bool:
 
 
 def unroll_const_loops(source: str) -> str:
-    """Expands each iteration into a scoped block before constants are flattened."""
+    """Give each iteration its own scope before flattening the constants."""
     annotated = {match.end() - 1 for match in CONST_PATTERN.finditer(source)}
     if not annotated:
         return source

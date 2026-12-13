@@ -1,12 +1,10 @@
---- Text entity for the game.
-
 --- Text entity.
 ---@class Text
 ---@field private _content string Text content.
 ---@field private _width integer Text width in pixels.
 ---@field private _height integer Text height in pixels.
----@field private _x integer X center position in pixels.
----@field private _y integer Y center position in pixels.
+---@field private _x integer X position in pixels.
+---@field private _y integer Y position in pixels.
 ---@field private _color ColorMappings Text color.
 ---@field private _isWide boolean Whether to use wide text.
 ---@field private _isTall boolean Whether to use tall text.
@@ -14,14 +12,14 @@
 local Text = {}
 Text.__index = Text
 
---- Initialize a new text.
+--- Create a text entity.
 ---@param content string Text content.
----@param x integer Starting X center position in pixels.
----@param y integer Starting Y center position in pixels.
+---@param x integer Initial X coordinate of the center in pixels.
+---@param y integer Initial Y coordinate of the center in pixels.
 ---@param color integer Text color.
 ---@param isWide boolean Whether to use wide text.
 ---@param isTall boolean Whether to use tall text.
----@return Text text The initialized text.
+---@return Text text The new text entity.
 function Text.init(content, x, y, color, isWide, isTall)
     local self = setmetatable({}, Text)
 
@@ -37,15 +35,15 @@ function Text.init(content, x, y, color, isWide, isTall)
     return self
 end
 
---- Draw the text to the screen.
+--- Draw the text.
 function Text:draw()
     print(self._content, self._x, self._y, self._color)
 end
 
---- Set the text's content and recalculate its center position accordingly.
----@param content string Text content
----@param isWide boolean? Whether to use wide text. Retains the current value when omitted.
----@param isTall boolean? Whether to use tall text. Retains the current value when omitted.
+--- Set the text and recalculate its position.
+---@param content string Text content.
+---@param isWide boolean? Whether to use wide text. Omit to keep the current setting.
+---@param isTall boolean? Whether to use tall text. Omit to keep the current setting.
 function Text:setContent(content, isWide, isTall)
     self._content = content
     self._isWide = isWide or self._isWide
@@ -65,9 +63,9 @@ function Text:setContent(content, isWide, isTall)
     self:setPosition(self._x, self._y)
 end
 
---- Set the text's center position in pixels.
----@param x integer X position in pixels.
----@param y integer Y position in pixels.
+--- Center the text at the given coordinates.
+---@param x integer X coordinate of the center in pixels.
+---@param y integer Y coordinate of the center in pixels.
 function Text:setPosition(x, y)
     self._x = x - self._width / 2
     self._y = y - self._height / 2

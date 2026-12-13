@@ -1,23 +1,17 @@
 # PICO-8 VS Code Template
 
-A project template for developing PICO-8 games in VS Code instead of
-working entirely inside the PICO-8 editor.
-
-The template keeps game source code in regular Lua files, provides PICO-8 API
-and syntax support for LuaLS, and assembles, minimizes, and launches the final
-cartridge with one command.
+Develop PICO-8 games in VS Code with separate Lua source files and PICO-8
+support in LuaLS. Build, minify, and run your cartridge with one command.
 
 ## Requirements
-
-Install the following tools before starting:
 
 - [PICO-8](https://www.pico-8.com/) with the `pico8` executable available in `PATH`
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Git](https://git-scm.com/)
-- [Just](https://github.com/casey/just), used to run project workflows
-- [uv](https://docs.astral.sh/uv/), used to manage Python and build dependencies
+- [Just](https://github.com/casey/just) to run project commands
+- [uv](https://docs.astral.sh/uv/) to manage Python and build dependencies
 
-## Getting Started
+## Getting started
 
 ### 1. Create the project
 
@@ -29,92 +23,85 @@ cd <project-name>
 code .
 ```
 
-### 2. Run the setup
+### 2. Run setup
 
 ```sh
 just setup
 ```
 
-The setup script prompts for a project name, optional description, author name,
-and author email. It then:
+Enter a project title and an artifact title. The project description, author
+name, and email are optional.
 
-1. Updates `pyproject.toml` with the project metadata.
-2. Updates the project name in `justfile`.
-3. Creates `build/<project-name>.p8` and points it to the generated Lua file.
-4. Configures LuaLS to load the PICO-8 definitions through its addon manager.
-5. Installs `shrinko8` through uv.
-6. Installs the VS Code Lua and highlight extensions.
-7. Reinitializes Git for the new project.
-8. Writes `.setup_complete` so setup cannot be run twice accidentally.
+Setup uses these details to configure a fresh copy of the template.
 
-If setup has already been marked complete, remove `.setup_complete` before running
-it again.
+1. Writes the project metadata to `pyproject.toml`.
+2. Sets `name` in `justfile` to the artifact title.
+3. Writes `cartridge/cartridge.ini` and creates `build/<artifact-title>.p8`.
+4. Installs the `shrinko` package through uv.
+5. Installs the Lua and Highlight extensions for VS Code.
+6. Reinitializes Git.
+7. Runs `just build`.
+8. Writes `.setup_complete` to prevent accidental reruns.
+
+Remove `.setup_complete` to rerun setup.
 
 ### 3. Build and run
 
-Build the cartridge and launch it in PICO-8 with the build directory as its root:
+Build and run the cartridge in PICO-8 using the build directory as the root.
 
 ```sh
 just run
 ```
 
-Build the cartridge:
+Build the cartridge on its own.
 
 ```sh
 just build
 ```
 
-Launch PICO-8 with the build directory as its root:
+Open PICO-8 with the build directory as its root.
 
 ```sh
 just pico
 ```
 
-### Checking the cartridge size
-
-To check the cartridge size of the current build:
+### Check the cartridge size
 
 ```sh
 just check
 ```
 
-### Updating Dependencies
+### Update dependencies
 
-To update Python dependencies:
+Update Python dependencies within the project's version constraints.
 
 ```sh
 just update
 ```
 
-This upgrades uv dependencies while respecting the existing project
-configuration.
+Use the LuaLS addon manager in VS Code to install or update the PICO-8 addon.
 
-PICO-8 API definitions are managed separately by LuaLS's addon manager. Use
-the addon manager in VS Code to install or update the PICO-8 addon.
-
-### Cleaning the Workspace
+### Clean the workspace
 
 ```sh
 just clean
 ```
 
-This removes `.venv`, `build`, and Python cache directories. Run `just setup`
-only when initializing a fresh template copy; running it for an existing
-project is not the supported update workflow.
+This removes `.venv`, `build`, and Python cache directories. Use `just setup`
+only for a fresh template copy.
 
-VS Code also includes a **Run PICO-8** launch configuration. It executes
-`just run` from the workspace root.
+In VS Code, choose **Run PICO-8** to execute `just run` from the workspace root.
 
-## Project Structure
+## Project structure
 
 ```text
 .
 ├── .github/
-│   └── dependabot.yml           # Dependency update configuration
+│   └── dependabot.yml          # Dependency update configuration
 ├── .vscode/
 │   ├── lua/
-│   │   ├── plugin.lua          # LuaLS PICO-8 source transformations
-│   │   └── types/logger.lua    # LuaLS plugin logging types
+│   │   ├── plugin.lua         # LuaLS PICO-8 source transformations
+│   │   └── types/logger.lua   # LuaLS plugin logging types
 │   ├── extensions.json         # Recommended VS Code extensions
 │   ├── launch.json             # Build-and-run launch configuration
 │   └── settings.json           # LuaLS, highlighting, and editor settings
@@ -146,39 +133,36 @@ VS Code also includes a **Run PICO-8** launch configuration. It executes
 └── uv.lock                     # Locked Python dependencies
 ```
 
-The build and dependency directories are generated or downloaded locally and are
-ignored by Git.
+Git ignores the local build and dependency directories.
 
-## Source Layout and Includes
+## Source layout and includes
 
-The game starts in [`src/main.lua`](src/main.lua). PICO-8's Lua source can be
-split across files with directives:
+The game starts in [`src/main.lua`](src/main.lua). Use `#include` to split Lua
+source across files.
 
 ```text
 #include ./constants/screen.lua
 #include ./entities/player.lua
 ```
 
-Paths are resolved relative to the file that contains the directive.
-[`util/build.py`](util/build.py) recursively expands includes into one
-self-contained Lua file and removes comments and empty lines before the output
-is passed to `shrinko8`.
+[`util/build.py`](util/build.py) follows includes recursively and combines the
+Lua source for `shrinko8`. Each path is relative to the file that contains the
+directive.
 
-To make a declaration available to included code while retaining `local` scope
-in the source project, add `---@export` before the declaration:
+Add `---@export` before a local declaration to make it visible to LuaLS across
+files.
 
 ```lua
 ---@export
 local Entity = {}
 ```
 
-The export annotation is for template tooling. LuaLS exposes the declaration
-as a global for cross-file analysis, while the build script keeps normal
-PICO-8 Lua output behavior.
+LuaLS treats the declaration as global during analysis. In the cartridge,
+the declaration stays local.
 
-## Constant Tables
+## Constant tables
 
-Tables can be marked as compile-time constants using the `---@const` annotation:
+Mark a table with `---@const` to treat its fields as compile-time constants.
 
 ```lua
 ---@const
@@ -188,9 +172,8 @@ local SCREEN = {
 }
 ```
 
-During the build process, [`util/build.py`](util/build.py) flattens these tables into
-individual scalar constants by joining their nested identifiers or index
-using underscores as separators:
+During the build, [`util/build.py`](util/build.py) flattens these tables into
+scalar constants by joining nested identifiers and indices with underscores.
 
 ```lua
 --[[$const]]
@@ -199,15 +182,13 @@ local SCREEN_WIDTH = 128
 local SCREEN_HEIGHT = 128
 ```
 
-All subsequent static references are rewritten accordingly. Nested tables and
-expressions referencing previously declared constants are also supported.
+The build rewrites later static references to use the generated constants.
+It supports nested tables and expressions that reference earlier constants.
+Shrinko8 uses the `$const` hint to inline the generated constants.
 
-The generated constants are marked with Shrinko8's `$const` hint to enable
-compile-time constant inlining.
-
-Before flattening, the build unrolls `for … in all(…)` over constant arrays.
-Each item gets its own copy of the loop body. For table items, use static
-field accesses so the build can resolve them to the corresponding constants.
+Before flattening the tables, the build unrolls `for … in all(…)` loops over
+constant arrays by copying the loop body once per item. If an item is a table,
+access its fields statically, as in `start.X` below.
 
 ```lua
 ---@const
@@ -221,9 +202,7 @@ for start in all(STARTS) do
 end
 ```
 
-**!! WARNING !!**
-The following operations are unsupported and may result in incorrect
-or unexpected behavior:
+Avoid these operations in constant tables.
 
 - Accessing constant tables using dynamic indices.
 - Passing constant tables or nested tables as arguments outside an unrolled
@@ -232,12 +211,13 @@ or unexpected behavior:
 - Modifying constant table fields after their declaration.
 - Shadowing constant table identifiers.
 - Referencing constant tables before their declaration.
-- Adding line comments (`--`) or block comments (`--[[...]]`) inside constant tables.
+- Adding regular line comments (`--`) or block comments (`--[[...]]`) inside
+  constant tables. Documentation comments (`---`) are supported.
 
-### Cartridge Customization
+### Customize the cartridge
 
-The cartridge's title, subtitle and label image can be customized through
-[`cartridge/cartridge.ini`](cartridge/cartridge.ini):
+Set the cartridge title, subtitle, and label image in
+[`cartridge/cartridge.ini`](cartridge/cartridge.ini).
 
 ```ini
 [cartridge]
@@ -246,106 +226,75 @@ subtitle = by keblischke
 image = ./cartridge/cartridge.png
 ```
 
-The following configuration options are available:
+| Option     | Description                                            |
+| ---------- | ------------------------------------------------------ |
+| `title`    | Title shown on the cartridge.                          |
+| `subtitle` | Text shown below the title.                            |
+| `image`    | Path to the label image, relative to the project root. |
 
-| Option     | Description                                                           |
-| ---------- | --------------------------------------------------------------------- |
-| `title`    | The title displayed on the cartridge.                                 |
-| `subtitle` | The secondary text displayed below the title.                         |
-| `image`    | The path to the cartridge's label image relative to the project root. |
-
-These values are automatically applied by [`util/build.py`](util/build.py) during
-postprocessing, after minification and before the final `.p8.png` cartridge is
-generated.
-
-**!! IMPORTANT !!**
-The label image must be a PNG file with a resolution of 128 × 128 pixels.
-Its colors are automatically mapped to the PICO-8 color palette.
-
-To apply changes to the cartridge configuration, simply rebuild the project:
+Use a 128 × 128 PNG for the label. The build maps its colors to the PICO-8
+palette and applies the metadata after minification. Rebuild to apply changes.
 
 ```sh
 just build
 ```
 
-No manual modification of the generated cartridge is required.
-
-## PICO-8 and VS Code Support
-
-This template provides PICO-8 support through both the Lua Language Server and a
-custom LuaLS plugin.
+## PICO-8 and VS Code support
 
 ### PICO-8 API definitions
 
-LuaLS's addon manager supplies PICO-8 API, graphics, input, audio, map, memory,
-and system definitions through the `pico8` addon. The workspace configuration
+The `pico8` addon provides definitions for PICO-8's graphics, input, audio, map,
+memory, and system APIs. The workspace configuration
 in [`.vscode/settings.json`](.vscode/settings.json) enables the addon manager
 and loads the addon library from `${addons}/pico8/module/library`.
 [`.luarc.json`](.luarc.json) references the same library.
 
-The `pico8` addon may need to be installed manually. The LuaLS extension's
-auto-enable behavior is still affected by bugs, so use the addon manager in VS
-Code if the PICO-8 definitions are not available automatically.
+If LuaLS cannot load the definitions automatically, install and enable the
+`pico8` addon in VS Code.
 
-LuaLS is configured for PICO-8's Lua 5.2 runtime while disabling runtime
-features that are not available in PICO-8. PICO-8-specific symbols such as
-`btn`, `circfill`, and `cls` are therefore recognized as game APIs instead of
-ordinary Lua diagnostics.
+The LuaLS configuration selects Lua 5.2 and disables runtime features that
+PICO-8 lacks. The addon defines functions such as `btn`, `circfill`, and `cls`.
 
 ### Custom LuaLS plugin
 
-The LuaLS plugin in [`.vscode/lua/plugin.lua`](.vscode/lua/plugin.lua) handles
-PICO-8-specific source syntax during static analysis:
+The [LuaLS plugin](.vscode/lua/plugin.lua) analyzes `.lua` files under `src/`
+and PICO-8 `.p8` cartridges. It converts `#include` directives to
+Lua-compatible placeholders and resolves `---@export` declarations across
+modules. It preserves source positions for diagnostics and navigation.
 
-- Converts `#include` directives into Lua-compatible placeholders without changing
-  source files.
-- Resolves `---@export` declarations across Lua modules.
-- Processes `.lua` files under `src/` and PICO-8 `.p8` cartridges.
-- Preserves source positions so diagnostics and navigation remain accurate.
+The workspace also highlights `#include` in Lua and `.p8` files.
 
-The plugin affects LuaLS analysis only. It does not modify files on disk or replace
-PICO-8's own cartridge assembly.
-
-The workspace highlight configuration also makes `#include` lines visually distinct
-in Lua and `.p8` files.
-
-### Build and cartridge support
-
-The build workflow does not use PICO-8 to assemble multiple source modules.
-It prepares the source and cartridge explicitly:
+### Cartridge build
 
 1. `just build` synchronizes the locked uv environment.
 2. `util/build.py` recursively resolves `#include` directives.
-3. `util/build.py` removes Lua comments and whitespace-only lines while protecting
-   comments and strings.
-4. The result is written to `build/<project-name>.lua`.
-5. `shrinko8` merges the prepared Lua into the `.p8` cartridge and writes a runnable
-   `.p8.png` cartridge.
+3. `util/build.py` unrolls constant loops, flattens constant tables, and passes
+   the prepared Lua to `shrinko8`.
+4. `shrinko8` minifies the Lua, applies metadata through `util/build.py`, and
+   writes the runnable `.p8.png` cartridge.
 
-The resulting `.p8.png` can be opened by PICO-8 and exported or shared as a normal
-PICO-8 cartridge.
+You can open the resulting `.p8.png` in PICO-8 and export or share it like any
+other PICO-8 cartridge.
 
-## Development Workflow
-
-A normal development loop is:
+## Development workflow
 
 1. Edit Lua files under `src/` in VS Code.
-2. Edit sprites, maps, sounds and music in the PICO-8 editor.
-3. Run `just run` to assemble and minimize the cartridge, then test it in PICO-8.
-4. Run `just check` to observe whether the cartridge size adheres to character and
-   token limits.
+2. Edit sprites, maps, sounds, and music in PICO-8.
+3. Run `just run` to build, minify, and test the cartridge in PICO-8.
+4. Run `just check` to review the character and token counts.
 5. Repeat until the game is ready.
 
 ## All commands
 
-| Command          | Description                                                 |
-| ---------------- | ----------------------------------------------------------- |
-| `just build`     | Resolve source includes, build and minimize the cartridge   |
-| `just run`       | Build and immediately run the cartridge in PICO-8           |
-| `just pico`      | Open PICO-8 with `build/` as its root path                  |
-| `just check`     | Report cartridge information and token counts               |
-| `just update`    | Update Python dependencies                                  |
-| `just clean`     | Remove gitignored files directories                         |
+| Command          | Description                                        |
+| ---------------- | -------------------------------------------------- |
+| `just setup`     | Set up a fresh copy of the template.               |
+| `just build`     | Resolve includes and build a minified cartridge.   |
+| `just run`       | Build and immediately run the cartridge in PICO-8. |
+| `just pico`      | Open PICO-8 with `build/` as its root path.        |
+| `just check`     | Report cartridge information and token counts.     |
+| `just update`    | Update Python dependencies.                        |
+| `just clean`     | Remove `.venv`, `build`, and Python caches.        |
 
 ## Troubleshooting
 
@@ -358,17 +307,17 @@ A normal development loop is:
 - **uv reports `Could not acquire lock` on a read-only filesystem.** If the
   error points to the uv cache, use a writable cache directory. On Linux, run
   `UV_CACHE_DIR="$(mktemp -d)" just build` for a temporary cache.
-- **The build cannot open `build/<project-name>.p8`.** Check that the filename
+- **The build cannot open `build/<artifact-title>.p8`.** Check that the filename
   matches `name` in `justfile`. If `just clean` removed the source cartridge,
   restore it from a backup to recover its sprites, maps, sounds, and music.
-- **An include is missing or reports `Circular include`.** Resolve each
-  `#include` path relative to the file containing the directive. For a cycle,
-  follow the paths listed in the error and remove the include that leads back
-  to a file already in the chain.
-- **The preprocessor reports `Invalid constant field`.** Use `NAME = value`
-  for each entry in a `---@const` table. If the error text starts with a Lua
-  comment, move the comment above `---@const` and rebuild.
-- **Cartridge metadata or label loading fails.** Check that
+- **The build reports a missing file or a `Circular include` error.** Check
+  that each `#include` path is relative to the file that contains it. For a
+  circular include, follow the paths in the error and remove the directive
+  that points back to an earlier file in the chain.
+- **The preprocessor reports `Invalid constant field`.** Check the field syntax.
+  If the error starts with a regular Lua comment, move it above `---@const`
+  and rebuild.
+- **The build cannot load cartridge metadata or the label.** Check that
   [`cartridge/cartridge.ini`](cartridge/cartridge.ini) has a `[cartridge]`
   section with `title`, `subtitle`, and `image` keys. Set `image` to a
   128 × 128 PNG using a path relative to the project root.

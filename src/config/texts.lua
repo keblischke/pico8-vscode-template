@@ -1,13 +1,13 @@
---- Text configuration values.
+--- Text settings.
 ---@class TextConfig
----@field CONTENT string Welcome text content.
----@field X integer Welcome text starting X position.
----@field Y integer Welcome text starting Y position.
----@field COLOR integer Welcome text color.
----@field IS_WIDE boolean Whether welcome text is wide.
----@field IS_TALL boolean Whether welcome text is tall.
+---@field CONTENT string Text to display.
+---@field X integer Initial X position.
+---@field Y integer Initial Y position.
+---@field COLOR integer Text color.
+---@field IS_WIDE boolean Whether to use wide text.
+---@field IS_TALL boolean Whether to use tall text.
 
---- Text configuration values set.
+--- Text entries.
 ---@type table<TextConfig>
 ---@export
 ---@const
@@ -23,7 +23,7 @@ local TEXT_CONFIG = {
     },
 
     {
-        CONTENT = "Press d-pad to move",
+        CONTENT = "Use the D-pad to move",
         X = SCREEN.WIDTH / 2,
         Y = SCREEN.HEIGHT - FONT_SIZES.HEIGHT.NORMAL / 2 - 20,
         COLOR = COLOR.DARK_PURPLE,
@@ -32,7 +32,7 @@ local TEXT_CONFIG = {
     },
 
     {
-        CONTENT = "Press O to play sound",
+        CONTENT = "Press O to play a sound",
         X = SCREEN.WIDTH / 2,
         Y = SCREEN.HEIGHT - FONT_SIZES.HEIGHT.NORMAL / 2 - 10,
         COLOR = COLOR.DARK_PURPLE,

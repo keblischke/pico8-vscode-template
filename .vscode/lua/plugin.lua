@@ -3,8 +3,7 @@
 --- Extends LuaLS with support for PICO-8 include directives
 --- and cross-file resolution of explicitly exported symbols.
 ---
---- All transformations affect static analysis only.
---- Original source files remain unchanged.
+--- Applies transformations only during static analysis.
 ---@class TextDiff
 ---@field start integer Start byte position (inclusive).
 ---@field finish integer End byte position (inclusive).
@@ -14,7 +13,7 @@
 
 log.info("[PICO8] Plugin loaded")
 
---- Determines whether a document should be processed.
+--- Check whether the plugin supports the document.
 ---@param uri string Document URI.
 ---@return boolean supported Whether the document is supported.
 local function is_supported_document(uri)
@@ -24,9 +23,7 @@ local function is_supported_document(uri)
     ) or uri:match("%.p8$") ~= nil
 end
 
---- Resolves explicitly exported local declarations.
----
---- Replaces the `local` keyword with whitespace to expose
+--- Replace the `local` keyword with whitespace to expose
 --- the declaration as a global symbol during static analysis.
 ---@param text string Original document content.
 ---@return TextDiff[] diffs List of export transformations.
@@ -80,9 +77,7 @@ local function resolve_exports(text)
     return diffs
 end
 
---- Resolves PICO-8 include directives.
----
---- Replaces the `#include` keyword with a Lua comment prefix
+--- Replace the `#include` keyword with a Lua comment prefix
 --- and whitespace while preserving source positions.
 ---@param text string Original document content.
 ---@return TextDiff[] diffs List of include transformations.
@@ -102,7 +97,7 @@ local function resolve_includes(text)
     return diffs
 end
 
---- Collects and sorts all source transformations.
+--- Collect and sort the source transformations.
 ---@param text string Original document content.
 ---@return TextDiff[] diffs Sorted list of transformations.
 local function resolve_transformations(text)
@@ -125,12 +120,10 @@ end
 
 --- LuaLS document transformation callback.
 ---
---- Called whenever LuaLS loads or updates a document.
---- Applies PICO-8-specific source transformations without
---- modifying the original document.
+--- Transforms PICO-8 syntax when LuaLS loads or updates a document.
 ---@param uri string Document URI.
 ---@param text string Original document content.
----@return TextDiff[]? diffs Transformations, or nil if unchanged.
+---@return TextDiff[]? diffs Transformations, or nil if the document needs no changes.
 function OnSetText(uri, text)
     if not is_supported_document(uri) then
         return nil

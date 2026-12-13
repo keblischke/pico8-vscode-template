@@ -1,19 +1,19 @@
---- Player configuration values.
+--- Player settings.
 ---@class PlayerConfig
 ---@field Mapping PlayerMappings Internal player mapping.
----@field START_X integer Player starting X position.
----@field START_Y integer Player starting Y position.
+---@field START_X integer Initial X position.
+---@field START_Y integer Initial Y position.
 ---@field SPRITE SpriteMappings Player sprite.
 ---@field SPRITE_SIZE SpriteSizes Player sprite size.
 ---@field SPEED integer Player movement speed.
 
---- Player configuration values set.
+--- Player configurations.
 ---@type table<PlayerConfig>
 ---@export
 ---@const
 local PLAYER_CONFIG = {
 
-    --- Player one configuration values.
+    --- Player one's settings.
     ---@class PlayerConfig
     {
         MAPPING = PLAYER.ONE,

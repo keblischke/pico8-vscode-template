@@ -23,7 +23,7 @@ from preprocess.unroll_const_loops import unroll_const_loops
 
 
 def preprocess_main(cart: Cart, args: Namespace, **_) -> None:
-    """Preprocesses PICO-8 source code before minification."""
+    """Prepare the PICO-8 source for minification."""
     entry: Path = (ROOT / args.script_args[0]).resolve()
 
     source: str
@@ -35,5 +35,5 @@ def preprocess_main(cart: Cart, args: Namespace, **_) -> None:
 
 
 def postprocess_main(cart: Cart, **_) -> None:
-    """Applies cartridge metadata after minification."""
+    """Apply cartridge metadata after minification."""
     set_cartridge_data(cart=cart, root=ROOT)

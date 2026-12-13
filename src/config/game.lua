@@ -1,4 +1,4 @@
---- Game configuration values.
+--- Game settings.
 ---@class GameConfig
 ---@export
 ---@const

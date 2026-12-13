@@ -15,26 +15,26 @@ setup:
     @./util/onboarding.sh
 
     @echo ''
-    @echo 'Set up Python tooling...'
+    @echo 'Setting up Python tools...'
     @uv add shrinko
 
     @echo ''
-    @echo 'Install VSCode extensions...'
+    @echo 'Installing VS Code extensions...'
     @code --install-extension sumneko.lua
     @code --install-extension fabiospampinato.vscode-highlight
 
     @echo ''
-    @echo 'Initialize repository...'
+    @echo 'Initializing the Git repository...'
     @rm -rf .git/
     @git init
 
     @echo ''
-    @echo 'Build project...'
+    @echo 'Building the project...'
     @just build
 
     @echo ''
     @touch .setup_complete
-    @echo 'Setup completed successfully!'
+    @echo 'Setup complete.'
 
 update:
     uv sync --upgrade

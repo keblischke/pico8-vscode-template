@@ -1,6 +1,6 @@
 --- Global input manager.
 ---@class InputManager
----@field private _players table<PlayerMappings> The players to control.
+---@field private _players table<PlayerMappings> Players whose input is tracked.
 ---@field leftJustPressed boolean Whether left was just pressed.
 ---@field leftIsPressed boolean Whether left is currently pressed.
 ---@field rightJustPressed boolean Whether right was just pressed.
@@ -17,8 +17,8 @@
 local InputManager = {}
 InputManager.__index = InputManager
 
---- Initialize a new input manager.
----@return InputManager input The initialized input manager.
+--- Create an input manager.
+---@return InputManager input The new input manager.
 function InputManager.init()
     local self = setmetatable({}, InputManager)
 
@@ -43,7 +43,7 @@ function InputManager.init()
     return self
 end
 
---- Update the state of the controller.
+--- Update the controller state.
 function InputManager:update()
     for player in all(self._players) do
         self.leftIsPressed = btn(BUTTON.LEFT, player) --[[@as boolean]]
