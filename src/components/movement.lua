@@ -1,9 +1,9 @@
---- Transform component.
+--- Movement component.
 ---@class Movement: Updatable
 ---@field private _dx number The horizontal movement direction.
 ---@field private _dy number The vertical movement direction.
 ---@field private _speed number The movement speed per frame in pixels.
----@field private _transform Transform The transform component to move.
+---@field private _transform Transform? The transform component to move.
 ---@export
 local Movement = {}
 Movement.__index = Movement
@@ -11,7 +11,7 @@ Movement.TYPE = COMPONENT.MOVEMENT
 
 --- Initialize a new movement component.
 ---@param speed number The movement speed per frame in pixels.
----@return Movement transform The initialized movement component.
+---@return Movement movement The initialized movement component.
 function Movement.init(speed)
     return setmetatable({
         _dx = 0,
@@ -60,7 +60,6 @@ function Movement:setSpeed(speed)
 end
 
 --- Move the referenced transform component in the specified direction.
----@alias Direction -1 | 0 | 1
 ---@param dx Direction? The horizontal movement direction (defaults to 0).
 ---@param dy Direction? The vertical movement direction (defaults to 0).
 function Movement:move(dx, dy)

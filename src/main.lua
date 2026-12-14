@@ -14,32 +14,27 @@
 #include ./config/texts.lua
 
 #include ./types/component.lua
-#include ./types/components.lua
 #include ./types/updatable.lua
 #include ./types/drawable.lua
 
 #include ./containers/entity.lua
 #include ./components/transform.lua
 #include ./components/movement.lua
+#include ./components/sprite.lua
 
-#include ./entities/player.lua
-#include ./entities/text.lua
-
-#include ./managers/input.lua
 #include ./managers/entities.lua
 
 function _init()
-    input = InputManager.init()
-    entities = EntityManager.init()
+    player = Entity.init()
+    player:addComponent(Transform.init(SCREEN.WIDTH / 2, SCREEN.HEIGHT / 2))
+    player:addComponent(Sprite.init(SPRITE.STAR, SPRITE_SIZE.SMALL))
 end
 
 function _update()
-    input:update()
-    entities:update()
+    player:update()
 end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
-
-    entities:draw()
+    player:draw()
 end
