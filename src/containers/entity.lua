@@ -1,5 +1,7 @@
 --- Entity acting as component container and orchestrator.
 ---@class Entity
+---@field private _id integer The entities unique ID.
+---@field private _isAlive boolean Whether the entity is alive and active.
 ---@field private _components table<ComponentMappings, Component> The entity's components.
 ---@field private _updatables Updatable[] The entity's updatable components.
 ---@field private _drawables Drawable[] The entity's drawable components.
@@ -8,9 +10,12 @@ local Entity = {}
 Entity.__index = Entity
 
 --- Initialize a new entity.
+---@param id integer The entities unique ID.
 ---@return Entity entity The initialized entity.
-function Entity.init()
+function Entity.init(id)
     return setmetatable({
+        _id = id,
+        _isAlive = true,
         _components = {},
         _updatables = {},
         _drawables = {},
@@ -130,4 +135,24 @@ function Entity:clear()
     for type in pairs(self._components) do
         self:removeComponent(type)
     end
+end
+
+--- Check whether the entity is alive.
+---@return boolean isAlive Whether the entity is alive.
+function Entity:isAlive()
+    return self._isAlive
+end
+
+--- Activate the entity.
+---@return Entity entity The reactivated entity.
+function Entity:activate()
+    self._isAlive = true
+
+    return self
+end
+
+--- Destroy the entity and deactivate it.
+function Entity:destroy()
+    self._isAlive = false
+    self:clear()
 end

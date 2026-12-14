@@ -1,61 +1,61 @@
 --- Global entity manager.
----@class EntityManager
----@field private _players table<Player> Managed player entities.
----@field private _texts table<Text> Managed text entities.
 ---@export
-local EntityManager = {}
-EntityManager.__index = EntityManager
+local EntityManager = {
 
---- Create an entity manager.
----@return EntityManager entities The new entity manager.
-function EntityManager.init()
-    local self = setmetatable({}, EntityManager)
+    --- The next available entity ID.
+    ---@private
+    ---@type integer
+    _nextId = 1,
 
-    self._players = {}
-    for config in all(PLAYER_CONFIG) do
-        add(self._players, Player.init(
-            config.MAPPING,
-            config.START_X,
-            config.START_Y,
-            config.SPRITE,
-            config.SIZE,
-            config.SPEED
-        ))
+    --- The entities of the entity manager.
+    ---@private
+    ---@type Entity[]
+    _entities = {},
+
+    --- The entities of the entity manager that are deactivated.
+    ---@private
+    ---@type table<integer, boolean>
+    _deads = {},
+
+}
+
+--- Create an entity.
+---@param ... Component The components to add to the entity.
+---@return Entity entity The created entity.
+function EntityManager.create(...)
+    local nextId
+    local entity
+    local deads = EntityManager._deads
+    local nextDeadId = next(deads) --[[@as integer]]
+
+    if nextDeadId then
+        nextId = nextDeadId
+        EntityManager._deads[nextId] = nil
+        entity = EntityManager._entities[nextId]:activate()
+    else
+        nextId = EntityManager._nextId
+        EntityManager._nextId += 1
+        entity = Entity.init(nextId)
+        EntityManager._entities[nextId] = entity
     end
 
-    self._texts = {}
-    for config in all(TEXT_CONFIG) do
-        add(self._texts, Text.init(
-            config.CONTENT,
-            config.X,
-            config.Y,
-            config.COLOR,
-            config.IS_WIDE,
-            config.IS_TALL
-        ))
+    for component in all({...}) do
+        entity:addComponent(component)
     end
 
-    return self
+    return entity
 end
 
-function EntityManager:update()
-    for player in all(self._players) do
-        player:update(
-            input.leftIsPressed,
-            input.rightIsPressed,
-            input.upIsPressed,
-            input.downIsPressed,
-            input.oJustPressed
-        )
+--- Update all alive updatable entities.
+function EntityManager.update()
+    for entity in all(EntityManager._entities) do
+        entity:update()
     end
 end
 
-function EntityManager:draw()
-    for text in all(self._texts) do
-        text:draw()
-    end
-
-    for player in all(self._players) do
-        player:draw()
+--- Draw all alive drawable entities.
+function EntityManager.draw()
+    for entity in all(EntityManager._entities) do
+        entity:draw()
     end
 end
