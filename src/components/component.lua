@@ -1,0 +1,7 @@
+--- Base component interface
+---@class Component
+---@field init fun(...: any): Component Initialize a new component.
+---@field update fun(self: Component)? Update the component's state.
+---@field draw fun(self: Component)? Draw the component to the screen.
+---@field onAttach fun(self: Component)? Trigger the component's attachment hook.
+---@field onDetach fun(self: Component)? Trigger the component's detachment hook.
