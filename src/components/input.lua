@@ -1,7 +1,7 @@
 --- Input component.
 ---@class Input: Updatable
 ---@field private _player PlayerMappings The player to control.
----@field private _movement Movement? The movement component to control.
+---@field private _entity Entity? The input component's entity to reference.
 ---@export
 local Input = {}
 Input.__index = Input
@@ -14,7 +14,7 @@ Input.UPDATE_ORDER = UPDATE_ORDER.INPUT
 function Input.init(player)
     return setmetatable({
         _player = player,
-        _movement = nil,
+        _entity = nil,
     }, Input)
 end
 
@@ -25,20 +25,18 @@ function Input:update()
     local dx = (btn(BUTTON.RIGHT, player) and 1 or 0) - (btn(BUTTON.LEFT, player) and 1 or 0)
     local dy = (btn(BUTTON.DOWN, player) and 1 or 0) - (btn(BUTTON.UP, player) and 1 or 0)
 
-    assert(self._movement, "Input component couldn't access movement component")
-
-    self._movement:move(dx, dy)
+    if dx != 0 or dy != 0 then
+        SignalManager.emit(SIGNAL.DIRECTION_REQUESTED, self._entity, dx, dy)
+    end
 end
 
 --- Trigger the input component's attachment hook.
 ---@param entity Entity The input component's entity to reference.
 function Input:onAttach(entity)
-    self._movement = entity:getComponent(COMPONENT.MOVEMENT) --[[@as Movement]]
-
-    assert(self._movement, "Input component couldn't attach to movement component")
+    self._entity = entity
 end
 
 --- Trigger the input component's detachment hook.
 function Input:onDetach()
-    self._movement = nil
+    self._entity = nil
 end

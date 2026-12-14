@@ -2,6 +2,7 @@
 ---@class Transform: Component
 ---@field private _x number The X position in pixels.
 ---@field private _y number The Y position in pixels.
+---@field private _entity Entity? The transform's component entity to reference.
 ---@export
 local Transform = {}
 Transform.__index = Transform
@@ -15,7 +16,24 @@ function Transform.init(x, y)
     return setmetatable({
         _x = x,
         _y = y,
+        _entity = nil,
     }, Transform)
+end
+
+--- Trigger the transform component's attachment hook.
+---@param entity Entity The transform component's entity to reference.
+function Transform:onAttach(entity)
+    self._entity = entity
+
+    SignalManager.connect(SIGNAL.MOVEMENT_REQUESTED, entity, self, self.translate)
+end
+
+--- Trigger the transform component's detachment hook.
+---@param entity Entity The transform component's entity to reference.
+function Transform:onDetach(entity)
+    self._entity = nil
+
+    SignalManager.disconnect(SIGNAL.MOVEMENT_REQUESTED, entity, self)
 end
 
 --- Get the transform component's position.

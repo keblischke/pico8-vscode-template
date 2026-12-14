@@ -4,22 +4,10 @@
 ---@const
 local SIGNAL = {
 
-    --- Up button was pressed.
-    UP_PRESSED = 1,
+    --- A movement was requested.
+    MOVEMENT_REQUESTED = 1,
 
-    --- Down button was pressed.
-    DOWN_PRESSED = 2,
-
-    --- Left button was pressed.
-    LEFT_PRESSED = 3,
-
-    --- Right button was pressed.
-    RIGHT_PRESSED = 4,
-
-    --- O button was pressed.
-    O_PRESSED = 5,
-
-    --- X button was pressed.
-    X_PRESSED = 6,
+    --- A movement direction was requested.
+    DIRECTION_REQUESTED = 2,
 
 }

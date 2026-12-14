@@ -1,0 +1,1 @@
+---@alias Scope table | integer

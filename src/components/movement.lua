@@ -3,7 +3,7 @@
 ---@field private _dx number The horizontal movement direction.
 ---@field private _dy number The vertical movement direction.
 ---@field private _speed number The movement speed per frame in pixels.
----@field private _transform Transform? The transform component to move.
+---@field private _entity Entity? The movement's component entity to reference.
 ---@export
 local Movement = {}
 Movement.__index = Movement
@@ -18,7 +18,7 @@ function Movement.init(speed)
         _dx = 0,
         _dy = 0,
         _speed = speed,
-        _transform = nil
+        _entity = nil,
     }, Movement)
 end
 
@@ -28,9 +28,9 @@ function Movement:update()
         return
     end
 
-    assert(self._transform, "Movement component couldn't access transform component")
-
-    self._transform:translate(
+    SignalManager.emit(
+        SIGNAL.MOVEMENT_REQUESTED,
+        self._entity,
         self._dx * self._speed,
         self._dy * self._speed
     )
@@ -42,14 +42,17 @@ end
 --- Trigger the movement component's attachment hook.
 ---@param entity Entity The movement component's entity to reference.
 function Movement:onAttach(entity)
-    self._transform = entity:getComponent(COMPONENT.TRANSFORM) --[[@as Transform]]
+    self._entity = entity
 
-    assert(self._transform, "Movement component couldn't attach to transform component")
+    SignalManager.connect(SIGNAL.DIRECTION_REQUESTED, entity, self, self.move)
 end
 
 --- Trigger the movement component's detachment hook.
-function Movement:onDetach()
-    self._transform = nil
+---@param entity Entity The movement component's entity to reference.
+function Movement:onDetach(entity)
+    self._entity = nil
+
+    SignalManager.disconnect(SIGNAL.DIRECTION_REQUESTED, entity, self)
 end
 
 --- Get the movement component's speed.

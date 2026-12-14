@@ -19,8 +19,9 @@
 #include ./types/updatable.lua
 #include ./types/drawable.lua
 #include ./types/signal.lua
+#include ./types/scope.lua
 
-#include ./managers/signal.lua
+#include ./managers/signals.lua
 
 #include ./containers/entity.lua
 #include ./components/transform.lua
