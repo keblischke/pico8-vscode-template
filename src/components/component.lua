@@ -1,5 +1,6 @@
 --- Base component interface
 ---@class Component
+---@field TYPE ComponentMappings The type of the component.
 ---@field init fun(...: any): Component Initialize a new component.
 ---@field update fun(self: Component)? Update the component's state.
 ---@field draw fun(self: Component)? Draw the component to the screen.

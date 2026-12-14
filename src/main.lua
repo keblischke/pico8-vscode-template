@@ -7,6 +7,7 @@
 #include ./constants/sprites.lua
 #include ./constants/fonts.lua
 #include ./constants/sounds.lua
+#include ./constants/components.lua
 
 #include ./config/game.lua
 #include ./config/players.lua
