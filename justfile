@@ -65,7 +65,7 @@ build profile="balanced" debug="false" all="false":
 
     mkdir -p "./build/release/$profile"
     uv sync --frozen
-    uv run shrinko8 "$input" "./build/release/$profile/{{name}}.p8.png" --minify-safe-only "$@" \
+    uv run shrinko8 "$input" "./build/release/$profile/{{name}}.p8.png" --minify "$@" \
         --script ./util/build.py --script-args ./src/main.lua
 
 setup:
