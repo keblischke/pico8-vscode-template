@@ -142,11 +142,12 @@ profile. Each entry runs `just run --profile` from the workspace root.
 │   ├── cartridge.ini           # Cartridge title, subtitle, and label path
 │   └── cartridge.png           # 128 × 128 cartridge label image
 ├── src/
-│   ├── config/                 # Project configuration
+│   ├── components/             # Reusable entity behavior
+│   ├── config/                 # Project and entity configuration
 │   ├── constants/              # Shared immutable values
-│   ├── entities/               # Game objects and their behavior
+│   ├── containers/             # Entity container definitions
 │   ├── managers/               # Cross-cutting game systems
-│   └── main.lua                # Entry point and PICO-8 lifecycle hooks
+│   └── types/                  # Shared LuaLS type definitions
 ├── util/
 │   ├── build.py                # Resolves includes and prepares Lua source
 │   ├── onboarding.sh           # Interactive project setup
@@ -174,7 +175,7 @@ Use `#include` to split Lua source across files.
 
 ```text
 #include ./constants/screen.lua
-#include ./entities/player.lua
+#include ./components/transform.lua
 ```
 
 [`util/build.py`](util/build.py) follows includes recursively and combines the
