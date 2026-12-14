@@ -4,6 +4,7 @@
         "circfill",
         "cls",
         "ctxt",
+        "drawables",
         "endidx",
         "gruntfuggly",
         "luacats",
@@ -14,7 +15,8 @@
         "shrinko",
         "srcdefs",
         "sumneko",
-        "unminified"
+        "unminified",
+        "updatables"
     ],
     "files.associations": {
         "*.lua": "lua"

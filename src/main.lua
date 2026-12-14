@@ -20,6 +20,7 @@
 
 #include ./containers/entity.lua
 #include ./components/transform.lua
+#include ./components/movement.lua
 
 #include ./entities/player.lua
 #include ./entities/text.lua

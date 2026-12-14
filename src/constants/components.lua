@@ -4,7 +4,10 @@
 ---@const
 local COMPONENT = {
 
-    --- Transform component
+    --- Transform component.
     TRANSFORM = 1,
+
+    --- Movement component.
+    MOVEMENT = 2,
 
 }

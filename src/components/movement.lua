@@ -1,0 +1,77 @@
+--- Transform component.
+---@class Movement: Updatable
+---@field private _dx number The horizontal movement direction.
+---@field private _dy number The vertical movement direction.
+---@field private _speed number The movement speed per frame in pixels.
+---@field private _transform Transform The transform component to move.
+---@export
+local Movement = {}
+Movement.__index = Movement
+Movement.TYPE = COMPONENT.MOVEMENT
+
+--- Initialize a new movement component.
+---@param speed number The movement speed per frame in pixels.
+---@return Movement transform The initialized movement component.
+function Movement.init(speed)
+    return setmetatable({
+        _dx = 0,
+        _dy = 0,
+        _speed = speed,
+        _transform = nil
+    }, Movement)
+end
+
+--- Update the transform component's state.
+function Movement:update()
+    if self._dx == 0 and self._dy == 0 then
+        return
+    end
+
+    self._transform:translate(
+        self._dx * self._speed,
+        self._dy * self._speed
+    )
+
+    self._dx = 0
+    self._dy = 0
+end
+
+--- Trigger the movement component's attachment hook.
+---@param entity Entity The movement component's entity to reference.
+function Movement:onAttach(entity)
+    self._transform = entity:getComponent(COMPONENT.TRANSFORM)
+end
+
+--- Trigger the movement component's detachment hook.
+function Movement:onDetach()
+    self._transform = nil
+end
+
+--- Get the movement component's speed.
+---@return number speed The movement speed per frame in pixels.
+function Movement:getSpeed()
+    return self._speed
+end
+
+--- Set the movement component's speed.
+---@param speed number The movement speed per frame in pixels.
+function Movement:setSpeed(speed)
+    self._speed = speed
+end
+
+--- Move the referenced transform component in the specified direction.
+---@alias Direction -1 | 0 | 1
+---@param dx Direction? The horizontal movement direction (defaults to 0).
+---@param dy Direction? The vertical movement direction (defaults to 0).
+function Movement:move(dx, dy)
+    dx = dx or 0
+    dy = dy or 0
+
+    if dx != 0 and dy != 0 then
+        dx *= 0.7071
+        dy *= 0.7071
+    end
+
+    self._dx = dx
+    self._dy = dy
+end
