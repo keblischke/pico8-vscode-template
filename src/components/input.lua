@@ -25,13 +25,17 @@ function Input:update()
     local dx = (btn(BUTTON.RIGHT, player) and 1 or 0) - (btn(BUTTON.LEFT, player) and 1 or 0)
     local dy = (btn(BUTTON.DOWN, player) and 1 or 0) - (btn(BUTTON.UP, player) and 1 or 0)
 
+    assert(self._movement, "Input component couldn't access movement component")
+
     self._movement:move(dx, dy)
 end
 
 --- Trigger the input component's attachment hook.
 ---@param entity Entity The input component's entity to reference.
 function Input:onAttach(entity)
-    self._movement = entity:getComponent(COMPONENT.MOVEMENT)
+    self._movement = entity:getComponent(COMPONENT.MOVEMENT) --[[@as Movement]]
+
+    assert(self._movement, "Input component couldn't attach to movement component")
 end
 
 --- Trigger the input component's detachment hook.

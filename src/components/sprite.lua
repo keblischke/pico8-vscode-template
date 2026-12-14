@@ -22,6 +22,8 @@ end
 
 --- Draw the sprite component to the screen.
 function Sprite:draw()
+    assert(self._transform, "Sprite component couldn't access transform component")
+
     local x, y = self._transform:getPosition()
     local size = self._size
 
@@ -37,7 +39,9 @@ end
 --- Trigger the sprite component's attachment hook.
 ---@param entity Entity The sprite component's entity to reference.
 function Sprite:onAttach(entity)
-    self._transform = entity:getComponent(COMPONENT.TRANSFORM)
+    self._transform = entity:getComponent(COMPONENT.TRANSFORM) --[[@as Transform]]
+
+    assert(self._transform, "Sprite component couldn't attach to transform component")
 end
 
 --- Trigger the sprite component's detachment hook.

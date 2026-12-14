@@ -38,6 +38,8 @@ end
 
 --- Draw the text component to the screen.
 function Text:draw()
+    assert(self._transform, "Text component couldn't access transform component")
+
     local x, y = self._transform:getPosition()
 
     print(
@@ -51,7 +53,9 @@ end
 --- Trigger the text component's attachment hook.
 ---@param entity Entity The text component's entity to reference.
 function Text:onAttach(entity)
-    self._transform = entity:getComponent(COMPONENT.TRANSFORM)
+    self._transform = entity:getComponent(COMPONENT.TRANSFORM) --[[@as Transform]]
+
+    assert(self._transform, "Text component couldn't attach to transform component")
 end
 
 --- Trigger the text component's detachment hook.

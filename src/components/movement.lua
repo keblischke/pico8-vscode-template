@@ -28,6 +28,8 @@ function Movement:update()
         return
     end
 
+    assert(self._transform, "Movement component couldn't access transform component")
+
     self._transform:translate(
         self._dx * self._speed,
         self._dy * self._speed
@@ -40,7 +42,9 @@ end
 --- Trigger the movement component's attachment hook.
 ---@param entity Entity The movement component's entity to reference.
 function Movement:onAttach(entity)
-    self._transform = entity:getComponent(COMPONENT.TRANSFORM)
+    self._transform = entity:getComponent(COMPONENT.TRANSFORM) --[[@as Transform]]
+
+    assert(self._transform, "Movement component couldn't attach to transform component")
 end
 
 --- Trigger the movement component's detachment hook.
