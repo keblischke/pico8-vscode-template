@@ -13,6 +13,7 @@
 #include ./config/players.lua
 #include ./config/texts.lua
 
+#include ./types/direction.lua
 #include ./types/component.lua
 #include ./types/updatable.lua
 #include ./types/drawable.lua
@@ -21,11 +22,16 @@
 #include ./components/transform.lua
 #include ./components/movement.lua
 #include ./components/sprite.lua
+#include ./components/text.lua
 #include ./components/input.lua
 
 #include ./managers/entities.lua
 
 function _init()
+    text = Entity.init()
+    text:addComponent(Transform.init(SCREEN.WIDTH / 2, 16))
+    text:addComponent(Text.init("Hello, PICO-8", COLOR.DARK_BLUE, true, true))
+
     player = Entity.init()
     player:addComponent(Transform.init(SCREEN.WIDTH / 2, SCREEN.HEIGHT / 2))
     player:addComponent(Sprite.init(SPRITE.STAR, SPRITE_SIZE.SMALL))
@@ -39,5 +45,6 @@ end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
+    text:draw()
     player:draw()
 end

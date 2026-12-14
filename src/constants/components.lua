@@ -13,7 +13,10 @@ local COMPONENT = {
     --- Movement component.
     SPRITE = 3,
 
+    --- Movement component.
+    TEXT = 4,
+
     --- Input component.
-    INPUT = 4,
+    INPUT = 5,
 
 }
