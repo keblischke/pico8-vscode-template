@@ -14,6 +14,7 @@
 #include ./config/texts.lua
 
 #include ./components/component.lua
+#include ./components/transform.lua
 
 #include ./entities/player.lua
 #include ./entities/text.lua

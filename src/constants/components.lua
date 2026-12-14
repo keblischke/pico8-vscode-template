@@ -2,4 +2,9 @@
 ---@enum ComponentMappings
 ---@export
 ---@const
-local COMPONENT = {}
+local COMPONENT = {
+
+    --- Transform component
+    TRANSFORM = 1,
+
+}
