@@ -12,8 +12,7 @@
 #include ./constants/drawOrder.lua
 
 #include ./config/game.lua
-#include ./config/players.lua
-#include ./config/texts.lua
+#include ./config/entities.lua
 
 #include ./types/direction.lua
 #include ./types/component.lua
@@ -28,27 +27,20 @@
 #include ./components/input.lua
 
 #include ./managers/entities.lua
+#include ./managers/configs.lua
 
 function _init()
-    text = Entity.init()
-    text:addComponent(Transform.init(SCREEN.WIDTH / 2, 16))
-    text:addComponent(Text.init("Hello, PICO-8", COLOR.DARK_BLUE, true, true))
-
-    player = Entity.init()
-    player:addComponent(Transform.init(SCREEN.WIDTH / 2, SCREEN.HEIGHT / 2))
-    player:addComponent(Sprite.init(SPRITE.STAR, SPRITE_SIZE.SMALL))
-    player:addComponent(Movement.init(2))
-    player:addComponent(Input.init(PLAYER.ONE))
+    ConfigManager.loadEntities()
 end
 
 function _update()
-    player:update()
+    EntityManager.update()
 end
 
 function _draw()
     cls(GAME_CONFIG.BACKGROUND)
-    text:draw()
-    player:draw()
+
+    EntityManager.draw()
 
     local fps = stat(7)
     local cpu = flr(stat(1) * 1000) / 10
