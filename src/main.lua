@@ -11,7 +11,6 @@
 #include ./constants/updateOrder.lua
 #include ./constants/drawOrder.lua
 
-#include ./config/game.lua
 #include ./config/entities.lua
 
 #include ./types/direction.lua
@@ -38,7 +37,7 @@ function _update()
 end
 
 function _draw()
-    cls(GAME_CONFIG.BACKGROUND)
+    cls(COLOR.BLACK)
 
     EntityManager.draw()
 

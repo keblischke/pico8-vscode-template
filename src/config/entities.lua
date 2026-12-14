@@ -32,7 +32,7 @@ local ENTITY_CONFIG = {
         SPRITE = nil,
         TEXT = {
             CONTENT = "Hello, PICO-8!",
-            COLOR = COLOR.RED,
+            COLOR = COLOR.DARK_GRAY,
             IS_WIDE = true,
             IS_TALL = true,
         },
@@ -49,7 +49,7 @@ local ENTITY_CONFIG = {
         SPRITE = nil,
         TEXT = {
             CONTENT = "Use d-pad to move",
-            COLOR = COLOR.RED,
+            COLOR = COLOR.DARK_GRAY,
             IS_WIDE = false,
             IS_TALL = false,
         },
@@ -66,7 +66,7 @@ local ENTITY_CONFIG = {
         SPRITE = nil,
         TEXT = {
             CONTENT = "Press O to play sound",
-            COLOR = COLOR.RED,
+            COLOR = COLOR.DARK_GRAY,
             IS_WIDE = false,
             IS_TALL = false,
         },
