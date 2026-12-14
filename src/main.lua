@@ -7,6 +7,7 @@
 #include ./constants/sprites.lua
 #include ./constants/fonts.lua
 #include ./constants/sounds.lua
+#include ./constants/signals.lua
 #include ./constants/components.lua
 #include ./constants/updateOrder.lua
 #include ./constants/drawOrder.lua
@@ -17,6 +18,9 @@
 #include ./types/component.lua
 #include ./types/updatable.lua
 #include ./types/drawable.lua
+#include ./types/signal.lua
+
+#include ./managers/signal.lua
 
 #include ./containers/entity.lua
 #include ./components/transform.lua

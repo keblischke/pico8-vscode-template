@@ -1,0 +1,4 @@
+--- Drawable component interface
+---@class Signal
+---@field owner Component The component owning the signal.
+---@field callback function The callback called by the signal.
