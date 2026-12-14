@@ -21,6 +21,7 @@
 #include ./components/transform.lua
 #include ./components/movement.lua
 #include ./components/sprite.lua
+#include ./components/input.lua
 
 #include ./managers/entities.lua
 
@@ -28,6 +29,8 @@ function _init()
     player = Entity.init()
     player:addComponent(Transform.init(SCREEN.WIDTH / 2, SCREEN.HEIGHT / 2))
     player:addComponent(Sprite.init(SPRITE.STAR, SPRITE_SIZE.SMALL))
+    player:addComponent(Movement.init(2))
+    player:addComponent(Input.init(PLAYER.ONE))
 end
 
 function _update()

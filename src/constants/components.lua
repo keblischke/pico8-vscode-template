@@ -11,6 +11,9 @@ local COMPONENT = {
     MOVEMENT = 2,
 
     --- Movement component.
-    SPRITE = 2,
+    SPRITE = 3,
+
+    --- Input component.
+    INPUT = 4,
 
 }
