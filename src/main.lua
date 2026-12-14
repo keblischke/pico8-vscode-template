@@ -49,4 +49,10 @@ function _draw()
     cls(GAME_CONFIG.BACKGROUND)
     text:draw()
     player:draw()
+
+    local fps = stat(7)
+    local cpu = flr(stat(1) * 1000) / 10
+    local mem = flr((stat(0) / 2048) * 1000) / 10
+    local info = "FPS:"..fps.."\nCPU:"..cpu.."%\nRAM:"..mem.."%"
+    print(info, 2, 2, COLOR.GREEN)
 end
