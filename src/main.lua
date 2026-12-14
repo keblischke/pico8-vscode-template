@@ -13,7 +13,12 @@
 #include ./config/players.lua
 #include ./config/texts.lua
 
-#include ./components/component.lua
+#include ./types/component.lua
+#include ./types/components.lua
+#include ./types/updatable.lua
+#include ./types/drawable.lua
+
+#include ./containers/entity.lua
 #include ./components/transform.lua
 
 #include ./entities/player.lua

@@ -1,0 +1,3 @@
+--- Base component interface
+---@class Drawable : Component
+---@field draw fun(self: Component) Draw the component to the screen.

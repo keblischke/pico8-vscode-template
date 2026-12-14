@@ -1,0 +1,3 @@
+--- Base component interface
+---@class Updatable : Component
+---@field update fun(self: Component) Update the component's state.
