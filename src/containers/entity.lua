@@ -31,24 +31,62 @@ function Entity:draw()
     end
 end
 
---- Add a component to the entity.
+--- Add an updatable component in update order.
+---@private
+---@param component Updatable The component to add.
+function Entity:_addUpdatable(component)
+    local order = component.UPDATE_ORDER or 1000
+    local updatables = self._updatables
+
+    for i = 1, #updatables do
+        local other = updatables[i]
+
+        if order < (other.UPDATE_ORDER or 1000) then
+            add(updatables, component, i)
+            return
+        end
+    end
+
+    add(updatables, component)
+end
+
+--- Add a drawable component in draw order.
+---@private
+---@param component Drawable The component to add.
+function Entity:_addDrawable(component)
+    local order = component.DRAW_ORDER or 1000
+    local drawables = self._drawables
+
+    for i = 1, #drawables do
+        local other = drawables[i]
+
+        if order < (other.DRAW_ORDER or 1000) then
+            add(drawables, component, i)
+            return
+        end
+    end
+
+    add(drawables, component)
+end
+
+--- Add or overwrite a component of the entity.
 ---@generic T: Component
 ---@param component T The component to add.
----@return T component The added component or the existing one if it already exists.
+---@return T component The added component.
 function Entity:addComponent(component)
     local type = component.TYPE
-
     if self._components[type] == component then
         return component
     end
+
     self._components[type] = component
 
     if component.update then
-        add(self._updatables, component)
+        self:_addUpdatable(component --[[@as Updatable]])
     end
 
     if component.draw then
-        add(self._drawables, component)
+        self:_addDrawable(component --[[@as Drawable]])
     end
 
     if component.onAttach then
@@ -59,12 +97,9 @@ function Entity:addComponent(component)
 end
 
 --- Remove a component from the entity.
----@param type ComponentMappings The component to remove.
+---@param type ComponentMappings The component type to remove.
 function Entity:removeComponent(type)
     local component = self._components[type]
-    if not component then
-        return
-    end
 
     self._components[type] = nil
 
@@ -77,16 +112,15 @@ function Entity:removeComponent(type)
 end
 
 --- Check whether the entity has a component.
----@param type ComponentMappings The component to check for.
----@return boolean hasComponent whether the entity has a component.
+---@param type ComponentMappings The component type to check for.
+---@return boolean hasComponent Whether the entity has the component.
 function Entity:hasComponent(type)
-    return self._components[type] != nil
+    return self._components[type] ~= nil
 end
 
 --- Get a component from the entity.
----@generic T: Component
----@param type ComponentMappings The component to check for.
----@return T Component | nil component The component to get.
+---@param type ComponentMappings The component type to retrieve.
+---@return Component? component The requested component.
 function Entity:getComponent(type)
     return self._components[type]
 end

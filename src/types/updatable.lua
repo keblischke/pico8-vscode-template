@@ -1,3 +1,4 @@
---- Base component interface
+--- Updatable component interface
 ---@class Updatable : Component
+---@field UPDATE_ORDER UpdateOrder The priority of the updatable in the update loop.
 ---@field update fun(self: Component) Update the component's state.

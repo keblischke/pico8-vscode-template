@@ -8,6 +8,7 @@
 local Movement = {}
 Movement.__index = Movement
 Movement.TYPE = COMPONENT.MOVEMENT
+Movement.UPDATE_ORDER = UPDATE_ORDER.MOVEMENT
 
 --- Initialize a new movement component.
 ---@param speed number The movement speed per frame in pixels.

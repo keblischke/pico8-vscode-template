@@ -1,3 +1,4 @@
---- Base component interface
+--- Drawable component interface
 ---@class Drawable : Component
+---@field DRAW_ORDER DrawOrder The priority of the drawable in the draw loop.
 ---@field draw fun(self: Component) Draw the component to the screen.

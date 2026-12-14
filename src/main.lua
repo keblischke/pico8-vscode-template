@@ -8,6 +8,8 @@
 #include ./constants/fonts.lua
 #include ./constants/sounds.lua
 #include ./constants/components.lua
+#include ./constants/updateOrder.lua
+#include ./constants/drawOrder.lua
 
 #include ./config/game.lua
 #include ./config/players.lua

@@ -6,6 +6,7 @@
 local Input = {}
 Input.__index = Input
 Input.TYPE = COMPONENT.INPUT
+Input.UPDATE_ORDER = UPDATE_ORDER.INPUT
 
 --- Initialize a new input component.
 ---@param player PlayerMappings The player to control.
